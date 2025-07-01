@@ -27886,8 +27886,8 @@
 58 unit_models/AttachmentSets/Final Heater_slave_diff.texture 
 58 unit_models/AttachmentSets/Final Heater_slave_norm.texture 0 
 6 norway 
-59 unit_models/AttachmentSets/Final Heater_norway_diff.texture 
-59 unit_models/AttachmentSets/Final Heater_norway_diff.texture 0 
+60 unit_models/AttachmentSets/Final Heater_denmark_diff.texture 
+60 unit_models/AttachmentSets/Final Heater_denmark_norm.texture 0 
 1 
 4 None 
 21 MTW2_Slow_2HSwordsman 0 
@@ -27921,8 +27921,8 @@
 58 unit_models/AttachmentSets/Final Heater_slave_diff.texture 
 58 unit_models/AttachmentSets/Final Heater_slave_norm.texture 0 
 6 norway 
-59 unit_models/AttachmentSets/Final Heater_norway_diff.texture 
-59 unit_models/AttachmentSets/Final Heater_norway_norm.texture 0 
+60 unit_models/AttachmentSets/Final Heater_denmark_diff.texture 
+60 unit_models/AttachmentSets/Final Heater_denmark_norm.texture 0 
 1 
 4 None 
 21 MTW2_Slow_2HSwordsman 0 
