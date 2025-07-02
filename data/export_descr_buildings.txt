@@ -309,7 +309,7 @@ building core_building
 				recruit_pool "Jinetes"  0   0.000001   0.999  0  requires factions { portugal, }
 				recruit_pool "Norse Axemen"  0   0.000001   0.999  0  requires factions { denmark, }
 				recruit_pool "Longbowmen"  0   0.000001   0.999  0  requires factions { england, } 
-				recruit_pool "Gendarmes"  1   0.168   2  0  requires factions { france, spain, } and event_counter pike_and_shot 1
+				recruit_pool "Gendarmes"  1   0.168   1  0  requires factions { france, spain, }
 				recruit_pool "Cossack Cavalry"  1   0.25   2  0  requires factions { novgorod, russia, } and hidden_resource xsteppes or hidden_resource xceeurope
 				recruit_pool "Cossack Cavalry"  1   0.125   2  0  requires factions { novgorod, russia, } and not hidden_resource xsteppes and not hidden_resource xceeurope
 				recruit_pool "Norman Knights"  0   0.000001   0.999  0  requires factions { sicily, }
@@ -779,7 +779,7 @@ building core_castle_building
 		recruit_pool "Dismounted Polish Knights"  1   0.15   2  0  requires factions { poland, }
                 recruit_pool "L Dismounted Chivalric Knights"  1   0.125   2  0  requires factions { lithuania, } and region_religion catholic 40
                 recruit_pool "Dismounted Noble Knights"  0   0.000001   0.999  0  requires factions { france, poland, }
-                recruit_pool "Dismounted Chivalric Knights"  1   0.125   2  0  requires factions { spain, } 
+                recruit_pool "Dismounted Chivalric Knights"  1   0.125   2  0  requires factions { france, spain, } 
                 recruit_pool "Dismounted Norman Knights"  1   0.15   2  0  requires factions { sicily, }
 				recruit_pool "Norman Axemen"  1   0.15   2  0  requires factions { sicily, } 				
                 recruit_pool "Dismounted E Chivalric Knights"  1   0.125   2  0  requires factions { hungary, } 
@@ -1176,7 +1176,7 @@ building equestrian
                 recruit_pool "Byzantine Cavalry"  1   0.4   4  0  requires factions { byzantium, } 
                 recruit_pool "Byzantine Lancers"  1   0.4   4  0  requires factions { byzantium, } 
                 recruit_pool "Chivalric Knights"  1   0.125   2  0  requires factions { denmark, norway, spain, sicily, } 
-                recruit_pool "Chivalric Knights"  1   0.125   2  0  requires factions { france, } and event_counter pike_and_shot 0
+                recruit_pool "Chivalric Knights"  1   0.125   2  0  requires factions { france, }
                 recruit_pool "Christ Knights"  1   0.15   4  0  requires factions { teutonic_order, }
                 recruit_pool "Constable of Jerusalem"  0   0.15   0.999  0  requires factions { jerusalem, } 
                 recruit_pool "Cossack Cavalry"  1   0.25   4  0  requires factions { novgorod, russia, } and hidden_resource xsteppes or hidden_resource xceeurope
@@ -1265,7 +1265,6 @@ building equestrian
                 recruit_pool "Turkish Horse Archers"  1   0.55   5  0  requires factions { turks, timurids, }  
                 recruit_pool "Turkomans"  1   0.55   5  0  requires factions { turks, timurids, } 
                 recruit_pool "iqta'dar"  1   0.15   3  0  requires factions { turks, }
-                recruit_pool "Lancers"  1   0.1   2  0  requires factions { france, } and event_counter matchlock 1
 				construction_cost_bonus_stone bonus 100 requires event_counter ai_in_debt 1
 				construction_cost_bonus_wooden bonus 100 requires event_counter ai_in_debt 1
             }
@@ -1300,7 +1299,7 @@ building equestrian
                 recruit_pool "Byzantine Cavalry"  1   0.5   5  1  requires factions { byzantium, } 
                 recruit_pool "Byzantine Lancers"  1   0.5   5  1  requires factions { byzantium, } 
                 recruit_pool "Chivalric Knights"  1   0.15   4  1  requires factions { denmark, norway, spain, sicily, } 
-                recruit_pool "Chivalric Knights"  1   0.15   4  1  requires factions { france, } and event_counter pike_and_shot 0
+                recruit_pool "Chivalric Knights"  1   0.15   4  1  requires factions { france, }
                 recruit_pool "Christ Knights"  1   0.25   5  1  requires factions { teutonic_order, }
                 recruit_pool "Christian Guard"  1   0.1   2  1  requires factions { moors, } 
                 recruit_pool "Constable of Jerusalem"  1   0.1   1.1  1  requires factions { jerusalem, }
@@ -1351,7 +1350,7 @@ building equestrian
                 recruit_pool "Knights of Tripoli"  1   0.084   3  1  requires factions { jerusalem, } and not hidden_resource xafrica and not hidden_resource xoutremer
                 recruit_pool "L Cavalry Militia"  1   0.6   5  1  requires factions { lithuania, }
                 recruit_pool "L Chivalric Knights"  1   0.1   3  1  requires factions { lithuania, } and region_religion catholic 40
-                recruit_pool "Lancers"  1   0.15   3  1  requires factions { france, } and event_counter matchlock 1
+                recruit_pool "Lancers"  1   0.15   2  1  requires factions { france, }
                 recruit_pool "Latinkon"  1   0.125   4  0  requires factions { byzantium, } 
                 recruit_pool "Lords Retinue"  1   0.125   3  1  requires factions { Ireland, }
                 recruit_pool "Magyar Cavalry"  1   0.55   5  1  requires factions { hungary, } 
@@ -2343,7 +2342,7 @@ building castle_barracks
                 recruit_pool "Dismounted Gothic Knights"  1   0.084   3  0  requires factions { hre, }
 				recruit_pool "Dismounted Tsars Guard"  1   0.084   3  0  requires factions { russia, novgorod, }
 				recruit_pool "Gothic Infantry"  1   0.084   3  0  requires factions { hre, }
-				recruit_pool "Dismounted Gendarmes"  1   0.084   3  0  requires factions { france, }				
+				recruit_pool "Dismounted Gendarmes"  1   0.084   2  0  requires factions { france, }				
                 recruit_pool "Dismounted Halbbruder"  1   0.168   4  1  requires factions { teutonic_order, }
                 recruit_pool "Dismounted Hasham"  1   0.25   4  1  requires factions { turks, } 
                 recruit_pool "Dismounted Latinkon"  1   0.12   4  1  requires factions { byzantium, } 
@@ -2617,6 +2616,7 @@ building missiles
                 recruit_pool "Lettish Crossbowmen"  1   0.35   3  0  requires factions { lithuania, } and hidden_resource xbaltics
                 recruit_pool "Lettish Crossbowmen"  1   0.168   2  0  requires factions { lithuania, } and not hidden_resource xbaltics
                 recruit_pool "Yeoman Archers"  1   0.25   3  0  requires factions { england, } and event_counter pike_and_shot 0
+		recruit_pool "Dismounted French Archers"  1   0.25   3  0  requires factions { france, } and event_counter pike_and_shot 0
                 recruit_pool "Noble Highland Archers"  1   0.2   3  0  requires factions { scotland, } and hidden_resource xbritain
                 recruit_pool "Noble Highland Archers"  1   0.1   2  0  requires factions { scotland, } and not hidden_resource xbritain
                 recruit_pool "Genoese Crossbowmen"  1   0.25   3  0  requires factions { milan, } and hidden_resource xnitaly
@@ -2693,13 +2693,14 @@ building missiles
                 recruit_pool "Aventurier"  1   0.25   3  0  requires factions { france, } and event_counter first_blast_furnace 1
                 recruit_pool "Deisi Javelinmen"  1   0.4   3  2  requires factions { Ireland, } and hidden_resource xbritain
                 recruit_pool "Deisi Javelinmen"  1   0.2   2  2  requires factions { Ireland, } and not hidden_resource xbritain
-                recruit_pool "Dismounted Longbowmen"  1   0.2   3  0  requires factions { england, } 
+                recruit_pool "Dismounted Longbowmen"  1   0.2   3  0  requires factions { england, }  
                 recruit_pool "Pavise Crossbowmen"  1   0.45   4  1  requires factions { hre, spain, portugal, papal_states, sicily, } 
                 recruit_pool "Livonian Auxiliaries"  1   0.4   4  1  requires factions { teutonic_order, }
                 recruit_pool "Crossbowmen"  1   0.5   5  1  requires factions { denmark, norway, france, hungary, } 
                 recruit_pool "Lettish Crossbowmen"  1   0.4   4  1  requires factions { lithuania, } and hidden_resource xbaltics
                 recruit_pool "Lettish Crossbowmen"  1   0.2   3  1  requires factions { lithuania, } and not hidden_resource xbaltics
                 recruit_pool "Yeoman Archers"  1   0.3   4  1  requires factions { england, } and event_counter pike_and_shot 0
+		recruit_pool "Dismounted French Archers"  1   0.3   4  1  requires factions { france, } and event_counter pike_and_shot 0
                 recruit_pool "Noble Highland Archers"  1   0.25   4  1  requires factions { scotland, } and hidden_resource xbritain
                 recruit_pool "Noble Highland Archers"  1   0.125   3  1  requires factions { scotland, } and not hidden_resource xbritain
                 recruit_pool "Genoese Crossbowmen"  1   0.3   4  1  requires factions { milan, } and hidden_resource xnitaly
@@ -6999,7 +7000,7 @@ building feudalism
 				income_bonus bonus -200
                 		recruit_pool "Polish Knights"  0   0.125   2  0  requires factions { poland, }
                 		recruit_pool "English Knights"  0   0.125   2  0  requires factions { england, }
-                		recruit_pool "Chivalric Knights"  0   0.125   2  0  requires factions { france, } and event_counter pike_and_shot 0
+                		recruit_pool "Chivalric Knights"  0   0.125   2  0  requires factions { france, }
                 		recruit_pool "Lancers"  0   0.125   2  0  requires factions { france, } and event_counter pike_and_shot 1
                 		recruit_pool "Imperial Knights"  0   0.125   2  0  requires factions { hre, }
                 		recruit_pool "Halbbruder"  0   0.125   2  0  requires factions { teutonic_order, }

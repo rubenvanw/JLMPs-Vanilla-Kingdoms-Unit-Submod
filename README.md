@@ -62,7 +62,6 @@ Link to this mod: https://www.moddb.com/mods/unit-submod-jlmps-vanilla-kingdoms
 
 ## Other Changes
 
-
 ### Some units are removed to free up entries in the export_descr_units.txt
 - English hobilars changed to border horse
 - Removed russian arbalest unit
@@ -92,6 +91,12 @@ Link to this mod: https://www.moddb.com/mods/unit-submod-jlmps-vanilla-kingdoms
 - Added visual upgrade for Battlefield Assassins
 - New unit card for Norman Axemen
 - Changed visual upgrades for Meirionnydd Spearmen
+- Quick fix Gotland Footmen weapons
+
+### Recruitment
+- Added missing Dismounted Chivalric Knights to france building recruitment
+- Added missing French Foot Archers to france building recruitment
+- Removed event unit recruitment requirement for some french units
 
 ## Installation
 
