@@ -28,29 +28,29 @@ The game allows at most 500 units. To make room for the new ones, I removed some
 
 ## New units
 
-| Faction | New units | Notes |
-|---|---|---|
-| Antioch | Dismounted Hospitaller Knights | |
-| Byzantium | Menaulatoi | Used to be a mercenary pike unit with the Burgher Pikemen model. Now a Byzantine unit with its own model and free upkeep. |
-| Crusader States | Templar Zweihander, Dismounted Templar Knights | |
-| Denmark | Dismounted War Clerics | |
-| France | Dismounted Gendarmes | |
-| Holy Roman Empire | Dismounted Gothic Knights | |
-| Hungary | Hungarian Swordsmen | |
-| Ireland | Fianna | Replace the Ostmen Raiders |
-| Milan | Milanese Heavy Infantry | |
-| Mongols | Mongol Swordsmen, Mongol Heavy Swordsmen | |
-| Moors | Moorish Guard | |
-| Norway | Dismounted War Clerics, Gotland Huscarls | |
-| Novgorod | Dismounted Tsars Guard | |
-| Poland | Dismounted Noble Knights, Foot Polish Noble Swordsmen | Dismounted Noble Knights is the French unit, now also recruitable by Poland |
-| Portugal | Foot Knights of Santiago | |
-| Russia | Dismounted Tsars Guard | |
-| Scotland | Highland Spearmen | |
-| Sicily | Norman Axemen | |
-| Spain | Foot Knights of Santiago | |
-| Teutonic Order | Foot Ritterbrüder Zweihander | |
-| Wales | Gwynedd Swordsmen | |
+| Faction | New units |
+|---|---|
+| Antioch | Dismounted Hospitaller Knights |
+| Byzantium | Menaulatoi |
+| Crusader States | Templar Zweihander, Dismounted Templar Knights |
+| Denmark | Dismounted War Clerics |
+| France | Dismounted Gendarmes |
+| Holy Roman Empire | Dismounted Gothic Knights |
+| Hungary | Hungarian Swordsmen |
+| Ireland | Fianna |
+| Milan | Milanese Heavy Infantry |
+| Mongols | Mongol Swordsmen, Mongol Heavy Swordsmen |
+| Moors | Moorish Guard |
+| Norway | Dismounted War Clerics, Gotland Huscarls |
+| Novgorod | Dismounted Tsars Guard |
+| Poland | Dismounted Noble Knights, Foot Polish Noble Swordsmen |
+| Portugal | Foot Knights of Santiago |
+| Russia | Dismounted Tsars Guard |
+| Scotland | Highland Spearmen |
+| Sicily | Norman Axemen |
+| Spain | Foot Knights of Santiago |
+| Teutonic Order | Foot Ritterbrüder Zweihander |
+| Wales | Gwynedd Swordsmen |
 
 ## Removed units
 
