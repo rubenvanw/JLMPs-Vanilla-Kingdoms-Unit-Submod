@@ -7,10 +7,7 @@ The game allows at most 500 units. To make room for the new ones, I removed some
 - **Original mod:** [JLMP's Vanilla Kingdoms on ModDB](https://www.moddb.com/mods/jlmps-vanilla-kingdoms-2022)
 - **This submod:** [Unit Submod on ModDB](https://www.moddb.com/mods/unit-submod-jlmps-vanilla-kingdoms)
 
-![#gwynedd_swordsmen_small](https://github.com/rubenvanw/JLMPs-Vanilla-Kingdoms-Unit-Submod/assets/31618811/bf937596-e03a-4ad0-8eb6-a50d4aae5701)
-![#ritterbruder_zweihander_small](https://github.com/rubenvanw/JLMPs-Vanilla-Kingdoms-Unit-Submod/assets/31618811/01cd808d-44aa-4edc-a430-af5804660576)
-![#gothic_infantry_small](https://github.com/rubenvanw/JLMPs-Vanilla-Kingdoms-Unit-Submod/assets/31618811/944b8963-809c-4adc-820e-d3ae5bcf0bf6)
-![#mongol_swordsmen_small](https://github.com/rubenvanw/JLMPs-Vanilla-Kingdoms-Unit-Submod/assets/31618811/7e74cba0-3991-44e7-bf28-4e26db04566c)
+![The new units of the submod, shown with their unit info cards](images/readme_header.jpg)
 
 ## Contents
 
@@ -31,33 +28,29 @@ The game allows at most 500 units. To make room for the new ones, I removed some
 
 ## New units
 
-| Faction | New units |
-|---|---|
-| Antioch | Dismounted Hospitaller Knights |
-| Byzantium | Menaulatoi ¹ |
-| Crusader States | Templar Zweihander, Dismounted Templar Knights |
-| Denmark | Dismounted War Clerics |
-| France | Dismounted Gendarmes |
-| Holy Roman Empire | Dismounted Gothic Knights |
-| Hungary | Hungarian Swordsmen |
-| Ireland | Fianna ² |
-| Milan | Milanese Heavy Infantry |
-| Mongols | Mongol Swordsmen, Mongol Heavy Swordsmen |
-| Moors | Moorish Guard |
-| Norway | Dismounted War Clerics, Gotland Huscarls |
-| Novgorod | Dismounted Tsars Guard |
-| Poland | Dismounted Noble Knights ³, Foot Polish Noble Swordsmen |
-| Portugal | Foot Knights of Santiago |
-| Russia | Dismounted Tsars Guard |
-| Scotland | Highland Spearmen |
-| Sicily | Norman Axemen |
-| Spain | Foot Knights of Santiago |
-| Teutonic Order | Foot Ritterbrüder Zweihander |
-| Wales | Gwynedd Swordsmen |
-
-1. Menaulatoi used to be a mercenary pike unit that used the Burgher Pikemen model. It is now a Byzantine unit with its own model and free upkeep.
-2. Fianna replace the Ostmen Raiders.
-3. The French Dismounted Noble Knights can now also be recruited by Poland.
+| Faction | New units | Notes |
+|---|---|---|
+| Antioch | Dismounted Hospitaller Knights | |
+| Byzantium | Menaulatoi | Used to be a mercenary pike unit with the Burgher Pikemen model. Now a Byzantine unit with its own model and free upkeep. |
+| Crusader States | Templar Zweihander, Dismounted Templar Knights | |
+| Denmark | Dismounted War Clerics | |
+| France | Dismounted Gendarmes | |
+| Holy Roman Empire | Dismounted Gothic Knights | |
+| Hungary | Hungarian Swordsmen | |
+| Ireland | Fianna | Replace the Ostmen Raiders |
+| Milan | Milanese Heavy Infantry | |
+| Mongols | Mongol Swordsmen, Mongol Heavy Swordsmen | |
+| Moors | Moorish Guard | |
+| Norway | Dismounted War Clerics, Gotland Huscarls | |
+| Novgorod | Dismounted Tsars Guard | |
+| Poland | Dismounted Noble Knights, Foot Polish Noble Swordsmen | Dismounted Noble Knights is the French unit, now also recruitable by Poland |
+| Portugal | Foot Knights of Santiago | |
+| Russia | Dismounted Tsars Guard | |
+| Scotland | Highland Spearmen | |
+| Sicily | Norman Axemen | |
+| Spain | Foot Knights of Santiago | |
+| Teutonic Order | Foot Ritterbrüder Zweihander | |
+| Wales | Gwynedd Swordsmen | |
 
 ## Removed units
 
@@ -97,6 +90,7 @@ The game allows at most 500 units. To make room for the new ones, I removed some
 - **Pavise Spearmen:** new model
 - **Norman Axemen:** new unit card
 - **Gotland Footmen:** fixed their weapons
+- **Unit info cards:** every new unit, and the Scottish Peasants, has a new info card (the large picture in the unit info panel). They are made from in-game screenshots with the base mod's frame, so they match the Vanilla Kingdoms cards.
 
 ## Recruitment changes
 
