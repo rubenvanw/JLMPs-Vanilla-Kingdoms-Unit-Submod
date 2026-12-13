@@ -1,108 +1,122 @@
-# JLMPs-Vanilla-Kingdoms-Unit-Submod
-A submod for Total War: MEDIEVAL II - JLMPs Vanilla Kingdoms 2023. Adds a bunch of new units to the game.
-In the new version I took more libery in removing units and to free up slots for new units.
-Link to original mod: https://www.moddb.com/mods/jlmps-vanilla-kingdoms-2022
-Link to this mod: https://www.moddb.com/mods/unit-submod-jlmps-vanilla-kingdoms
+# JLMP's Vanilla Kingdoms – Unit Submod
 
-<br>
+A submod for **Medieval II: Total War – Kingdoms** that adds new units to **JLMP's Vanilla Kingdoms 2023**.
+
+The game allows at most 500 units. To make room for the new ones, I removed some duplicate or rarely used units. In the newest version I took more liberty in removing units.
+
+- **Original mod:** [JLMP's Vanilla Kingdoms on ModDB](https://www.moddb.com/mods/jlmps-vanilla-kingdoms-2022)
+- **This submod:** [Unit Submod on ModDB](https://www.moddb.com/mods/unit-submod-jlmps-vanilla-kingdoms)
 
 ![#gwynedd_swordsmen_small](https://github.com/rubenvanw/JLMPs-Vanilla-Kingdoms-Unit-Submod/assets/31618811/bf937596-e03a-4ad0-8eb6-a50d4aae5701)
 ![#ritterbruder_zweihander_small](https://github.com/rubenvanw/JLMPs-Vanilla-Kingdoms-Unit-Submod/assets/31618811/01cd808d-44aa-4edc-a430-af5804660576)
 ![#gothic_infantry_small](https://github.com/rubenvanw/JLMPs-Vanilla-Kingdoms-Unit-Submod/assets/31618811/944b8963-809c-4adc-820e-d3ae5bcf0bf6)
 ![#mongol_swordsmen_small](https://github.com/rubenvanw/JLMPs-Vanilla-Kingdoms-Unit-Submod/assets/31618811/7e74cba0-3991-44e7-bf28-4e26db04566c)
 
-## Units
+## Contents
 
-### Antioch
-- Dismounted Hospitaller Knights
-### Byzantium
-- Menaulatoi
-### Crusader States
-- Templar Zweihander
-- Dismounted Templar Knights
-### Denmark
-- Dismounted War Clerics
-### France
-- Dismounted Gendarmes
-### Holy Roman Empire
-- Dismounted Gothic Knights
-### Hungary
-- Hungarian Swordsmen
-### Ireland
-- Fianna
-### Milan
-- Milanese Heavy Infantry
-### Mongols
-- Mongol Swordsmen
-- Mongol Heavy Swordsmen
-### Moors
-- Moorish Guard
-### Norway
-- Dismounted War Clerics
-- Gotland Huscarls
-### Novgorod
-- Dismounted Tsars Guard
-### Poland
-- Dismounted Noble Knights
-- Foot Polish Noble Swordsmen
-### Portugal
-- Foot Knights of Santiago
-### Russia
-- Dismounted Tsars Guard
-### Scotland
-- Highland Spearmen
-### Sicily
-- Norman Axemen
-### Spain
-- Foot Knights of Santiago
-### Teutonic Order
-- Foot Ritterbrüder Zweihander
-### Wales
-- Gwynedd Swordsmen
-
-## Other Changes
-
-### Some units are removed to free up entries in the export_descr_units.txt
-- English hobilars changed to border horse
-- Removed russian arbalest unit
-- Removed Highland Rabble and gave Scotland Peasants instead
-- Removed duplicate mercenary entries
-- Removed billmen militia, replaced recruitment in city with regular billmen
-- Removed heavy billmen militia, replaced recruitment in city with heavy billmen
-- Removed svenner
-- Removed Carroccio Standards
-- Removed Heavy Pike Militia. Recruitment replaced with Noble Pikemen
-- Removed Flagellants
-- French Dismounted Chivalric Knights changed to Dismounted Noble Knights
-- Removed Ostmen Raiders
-- Removed Native Mercenaries
-- Removed Alemanoi
-
-### Changed Stats
-- Increased soldier count for Canons of the Holy Sepulcher
-- Increased stats for Armoured Swordsmen
-- Increased armor Gotland Footmen and fixed their building recruitment
-- Gave Hashashim and Battlefield Assassins their 2hp back
-
-### Visuals
-- Norman Knights keep same visuals when upgrading armor(non upgrade looks cooler imo)
-- Added visual upgrade for Dismounted Latinkon
-- Changed model for Pavise Spearmen
-- Added visual upgrade for Battlefield Assassins
-- New unit card for Norman Axemen
-- Changed visual upgrades for Meirionnydd Spearmen
-- Quick fix Gotland Footmen weapons
-
-### Recruitment
-- Added missing Dismounted Chivalric Knights to france building recruitment
-- Added missing French Foot Archers to france building recruitment
-- Removed event unit recruitment requirement for some french units
+- [Installation](#installation)
+- [New units](#new-units)
+- [Removed units](#removed-units)
+- [Stat changes](#stat-changes)
+- [Visual changes](#visual-changes)
+- [Recruitment changes](#recruitment-changes)
+- [Campaign start changes](#campaign-start-changes)
 
 ## Installation
 
-1. Download and install JLMPs Vanilla Kingdoms
-2. Download this mod
-3. Overwrite the data folder of Vanilla Kingdoms with this one
+1. Download and install JLMP's Vanilla Kingdoms 2023.
+2. Download this submod.
+3. Copy this submod's `data` folder into the Vanilla Kingdoms mod folder (`mods/vanilla_kingdoms_2023`) and overwrite the existing files.
+4. Start a new campaign. Saves from before the install may not load, because some units were removed.
 
+## New units
 
+| Faction | New units |
+|---|---|
+| Antioch | Dismounted Hospitaller Knights |
+| Byzantium | Menaulatoi ¹ |
+| Crusader States | Templar Zweihander, Dismounted Templar Knights |
+| Denmark | Dismounted War Clerics |
+| France | Dismounted Gendarmes |
+| Holy Roman Empire | Dismounted Gothic Knights |
+| Hungary | Hungarian Swordsmen |
+| Ireland | Fianna ² |
+| Milan | Milanese Heavy Infantry |
+| Mongols | Mongol Swordsmen, Mongol Heavy Swordsmen |
+| Moors | Moorish Guard |
+| Norway | Dismounted War Clerics, Gotland Huscarls |
+| Novgorod | Dismounted Tsars Guard |
+| Poland | Dismounted Noble Knights ³, Foot Polish Noble Swordsmen |
+| Portugal | Foot Knights of Santiago |
+| Russia | Dismounted Tsars Guard |
+| Scotland | Highland Spearmen |
+| Sicily | Norman Axemen |
+| Spain | Foot Knights of Santiago |
+| Teutonic Order | Foot Ritterbrüder Zweihander |
+| Wales | Gwynedd Swordsmen |
 
+1. Menaulatoi used to be a mercenary pike unit that used the Burgher Pikemen model. It is now a Byzantine unit with its own model and free upkeep.
+2. Fianna replace the Ostmen Raiders.
+3. The French Dismounted Noble Knights can now also be recruited by Poland.
+
+## Removed units
+
+| Removed unit | Replaced by |
+|---|---|
+| Hobilars (England) | Border Horse |
+| Svenner (Denmark, Norway) | – |
+| Highland Rabble (Scotland) | Peasants |
+| Heavy Pike Militia (Scotland) | Noble Pikemen |
+| Arbalests (Russia) | – |
+| Bill Militia (England) | Billmen |
+| Heavy Bill Militia (England) | Heavy Billmen |
+| Carroccio Standards (Milan, Venice) | – |
+| Ostmen Raiders (Ireland) | Fianna |
+| Flagellants | – |
+| Alamanoi | – |
+| Native Mercenaries | – |
+| Duplicates of Welsh Longbowmen and Welsh Spearmen | The mercenary versions are kept |
+
+## Stat changes
+
+- **Canons of the Holy Sepulcher:** soldier count doubled (24 → 48)
+- **Armoured Swordsmen:** armour 8 → 9
+- **Gotland Footmen:** armour 5 → 6
+- **Hashishim and Battlefield Assassins:** have 2 hit points again
+- **Pavise Spearmen:** armour 5 → 4 (now leather), cost 550 → 500
+- **Hussars:** armour 3 → 4
+- **Meirionnydd Spearmen:** armour 3 → 4, cost 540 → 570
+- **Billmen and Heavy Billmen:** free upkeep, like the militia units they replace
+
+## Visual changes
+
+- **Norman Knights and Dismounted Norman Knights:** keep the same look when their armour is upgraded (the non-upgraded look is cooler, in my opinion)
+- **Dismounted Latinkon:** new visual upgrade
+- **Battlefield Assassins:** new visual upgrade
+- **Meirionnydd Spearmen:** changed the first visual upgrade and added a second one
+- **Pavise Spearmen:** new model
+- **Norman Axemen:** new unit card
+- **Gotland Footmen:** fixed their weapons
+
+## Recruitment changes
+
+### France
+- Added the missing Dismounted Chivalric Knights to the buildings that recruit them
+- Added the missing Dismounted French Archers to the buildings that recruit them
+- Lancers no longer need the Matchlock event
+- Chivalric Knights are no longer lost after the Pike and Shot event
+- French Dismounted Chivalric Knights changed to Dismounted Noble Knights
+
+### Other factions
+- **Scotland** recruits Peasants instead of Highland Rabble
+- **England:** cities recruit Billmen and Heavy Billmen instead of the bill militia units
+- **Norway:** fixed recruitment of Gotland Footmen. Gotland Huscarls are recruited outside Scandinavia.
+- **Castle armoury:** every faction except the Aztecs can now build it. Milan, the Papal States, Poland, Russia, Novgorod, Lithuania, the Mongols and the Timurids couldn't before.
+- **Rebels** can now field Chivalric Knights
+- **Mercenaries:** Alamanoi and Native Mercenaries were removed from the mercenary pools
+
+## Campaign start changes
+
+- Starting armies and rebels use Border Horse instead of Hobilars
+- Starting armies and rebels use Highlanders instead of Highland Rabble
+- Byzantine starting armies use Byzantine Infantry instead of Menaulatoi
