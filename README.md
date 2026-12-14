@@ -12,6 +12,7 @@ The game allows at most 500 units. To make room for the new ones, I removed some
 ## Contents
 
 - [Installation](#installation)
+- [Campaigns](#campaigns)
 - [New units](#new-units)
 - [Removed units](#removed-units)
 - [Stat changes](#stat-changes)
@@ -25,6 +26,11 @@ The game allows at most 500 units. To make room for the new ones, I removed some
 2. Download this submod.
 3. Copy this submod's `data` folder into the Vanilla Kingdoms mod folder (`mods/vanilla_kingdoms_2023`) and overwrite the existing files.
 4. Start a new campaign. Saves from before the install may not load, because some units were removed.
+
+## Campaigns
+
+- **1236 campaign** (the main Vanilla Kingdoms campaign): fully supported and tested.
+- **1200 campaign** (`Grand_Campaign_Alt`): updated for this submod's unit changes, so it no longer uses removed units in its starting armies, mercenaries and scripts. **I have not tested this campaign in game.** If you run into problems, please report them.
 
 ## New units
 
