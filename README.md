@@ -77,7 +77,7 @@ The game allows at most 500 units. To make room for the new ones, I removed some
 - **Armoured Swordsmen:** armour 8 → 9
 - **Gotland Footmen:** armour 5 → 6
 - **Hashishim and Battlefield Assassins:** have 2 hit points again
-- **Pavise Spearmen:** armour 5 → 4 (now leather), cost 550 → 500
+- **Pavise Spearmen (Hungary):** armour 5 → 4 (now leather), cost 550 → 500
 - **Hussars:** armour 3 → 4
 - **Meirionnydd Spearmen:** armour 3 → 4, cost 540 → 570
 - **Billmen and Heavy Billmen:** free upkeep, like the militia units they replace
@@ -88,7 +88,7 @@ The game allows at most 500 units. To make room for the new ones, I removed some
 - **Dismounted Latinkon:** new visual upgrade
 - **Battlefield Assassins:** new visual upgrade
 - **Meirionnydd Spearmen:** changed the first visual upgrade and added a second one
-- **Pavise Spearmen:** new model
+- **Pavise Spearmen (Hungary):** new model
 - **Norman Axemen:** new unit card
 - **Gotland Footmen:** fixed their weapons
 - **Timurid Mongol Swordsmen and Mongol Heavy Swordsmen:** Timurid armour, Timurid shields and their own unit and info cards
