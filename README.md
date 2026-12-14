@@ -30,7 +30,7 @@ The game allows at most 500 units. To make room for the new ones, I removed some
 ## Campaigns
 
 - **1236 campaign** (the main Vanilla Kingdoms campaign): fully supported and tested.
-- **1200 campaign** (`Grand_Campaign_Alt`): updated for this submod's unit changes, so it no longer uses removed units in its starting armies, mercenaries and scripts. **I have not tested this campaign in game.** If you run into problems, please report them.
+- **1200 campaign** (`Grand_Campaign_Alt`): updated for this submod's unit changes, so it no longer uses removed units in its starting armies, mercenaries and scripts. **I have not tested this campaign in game.**
 
 ## New units
 
