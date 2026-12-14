@@ -50,6 +50,7 @@ The game allows at most 500 units. To make room for the new ones, I removed some
 | Sicily | Norman Axemen |
 | Spain | Foot Knights of Santiago |
 | Teutonic Order | Foot Ritterbrüder Zweihander |
+| Timurids | Mongol Swordsmen, Mongol Heavy Swordsmen |
 | Wales | Gwynedd Swordsmen |
 
 ## Removed units
@@ -90,6 +91,7 @@ The game allows at most 500 units. To make room for the new ones, I removed some
 - **Pavise Spearmen:** new model
 - **Norman Axemen:** new unit card
 - **Gotland Footmen:** fixed their weapons
+- **Timurid Mongol Swordsmen and Mongol Heavy Swordsmen:** Timurid armour, Timurid shields and their own unit and info cards
 - **Unit info cards:** every new unit, and the Scottish Peasants, has a new info card (the large picture in the unit info panel). They are made from in-game screenshots with the base mod's frame, so they match the Vanilla Kingdoms cards.
 
 ## Recruitment changes
@@ -105,6 +107,7 @@ The game allows at most 500 units. To make room for the new ones, I removed some
 - **Scotland** recruits Peasants instead of Highland Rabble
 - **England:** cities recruit Billmen and Heavy Billmen instead of the bill militia units
 - **Norway:** fixed recruitment of Gotland Footmen. Gotland Huscarls are recruited outside Scandinavia.
+- **Timurids** recruit Mongol Swordsmen and Mongol Heavy Swordsmen at the same castle barracks levels as the Mongols
 - **Castle armoury:** every faction except the Aztecs can now build it. Milan, the Papal States, Poland, Russia, Novgorod, Lithuania, the Mongols and the Timurids couldn't before.
 - **Rebels** can now field Chivalric Knights
 - **Mercenaries:** Alamanoi and Native Mercenaries were removed from the mercenary pools

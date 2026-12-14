@@ -17338,9 +17338,9 @@ stat_food        60, 300
 stat_cost        1, 560, 150, 50, 115, 560, 4, 160
 armour_ug_levels 0
 armour_ug_models Mongol_Swordsmen
-ownership        mongols
-era 1            mongols
-era 2            mongols
+ownership        mongols, timurids
+era 1            mongols, timurids
+era 2            mongols, timurids
 recruit_priority_offset    30
 
 
@@ -17373,9 +17373,9 @@ stat_food        60, 300
 stat_cost        2, 780, 260, 60, 140, 800, 4, 170
 armour_ug_levels 0
 armour_ug_models Mongol_Heavy_Swordsmen
-ownership        mongols
-era 1            mongols
-era 2            mongols
+ownership        mongols, timurids
+era 1            mongols, timurids
+era 2            mongols, timurids
 recruit_priority_offset    35
 
 

@@ -2110,7 +2110,7 @@ building castle_barracks
                 recruit_pool "ME Spear Militia"  1   0.35   3  0  requires factions { mongols, }
                 recruit_pool "ME Spear Militia"  1   0.45   4  0  requires factions { moors, egypt, turks, timurids, } 
                 recruit_pool "Dismounted Light Lancers"  1   0.15   2  0  requires factions { mongols, }
-				recruit_pool "Mongol Swordsmen"  1   0.15   2  0  requires factions { mongols, } 				
+				recruit_pool "Mongol Swordsmen"  1   0.15   2  0  requires factions { mongols, timurids, } 				
                 recruit_pool "Norse Swordsmen"  1   0.15   3  0  requires factions { denmark, norway, } 
                 recruit_pool "Nubian Spearmen"  1   0.3   3  0  requires factions { moors, egypt, } and hidden_resource xafrica
                 recruit_pool "Nubian Spearmen"  1   0.15   2  0  requires factions { moors, egypt, } and not hidden_resource xafrica
@@ -2232,8 +2232,8 @@ building castle_barracks
                 recruit_pool "ME Spear Militia"  1   0.55   4  0  requires factions { moors, egypt, turks, timurids, } 
                 recruit_pool "Dismounted Light Lancers"  1   0.25   3  0  requires factions { mongols, }
                 recruit_pool "Dismounted Heavy Lancers"  1   0.12   2  0  requires factions { mongols, }
-				recruit_pool "Mongol Heavy Swordsmen"  1   0.12   2  0  requires factions { mongols, }
-				recruit_pool "Mongol Swordsmen"  1   0.25   3  0  requires factions { mongols, }
+				recruit_pool "Mongol Heavy Swordsmen"  1   0.12   2  0  requires factions { mongols, timurids, }
+				recruit_pool "Mongol Swordsmen"  1   0.25   3  0  requires factions { mongols, timurids, }
                 recruit_pool "Morgannwg Spearmen"  1   0.15   2  0  requires factions { Wales, } 
                 recruit_pool "Muire"  1   0.12   3  0  requires factions { Ireland, }
                 recruit_pool "Naffatun"  1   0.25   2  0  requires factions { egypt, turks, timurids, } 
@@ -2387,8 +2387,8 @@ building castle_barracks
                 recruit_pool "ME Spear Militia"  1   0.6   5  1  requires factions { moors, egypt, turks, timurids, } 
                 recruit_pool "Dismounted Light Lancers"  1   0.35   4  1  requires factions { mongols, }
                 recruit_pool "Dismounted Heavy Lancers"  1   0.15   2  1  requires factions { mongols, }
-				recruit_pool "Mongol Heavy Swordsmen"  1   0.15   2  1  requires factions { mongols, }
-				recruit_pool "Mongol Swordsmen"  1   0.35   4  1  requires factions { mongols, }
+				recruit_pool "Mongol Heavy Swordsmen"  1   0.15   2  1  requires factions { mongols, timurids, }
+				recruit_pool "Mongol Swordsmen"  1   0.35   4  1  requires factions { mongols, timurids, }
                 recruit_pool "Morgannwg Spearmen"  1   0.2   4  1  requires factions { Wales, } 
                 recruit_pool "Muire"  1   0.125   3  1  requires factions { Ireland, }
                 recruit_pool "Naffatun"  1   0.25   3  1  requires factions { mongols, }

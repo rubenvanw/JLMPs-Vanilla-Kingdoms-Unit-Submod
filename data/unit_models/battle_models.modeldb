@@ -21903,15 +21903,22 @@
 62 unit_models/_Units/Mongol_Swordsmen/mongol_swordsmen_lod1.mesh 900
 62 unit_models/_Units/Mongol_Swordsmen/mongol_swordsmen_lod2.mesh 2500 
 62 unit_models/_Units/Mongol_Swordsmen/mongol_swordsmen_lod3.mesh 6400
-1
+2
 7 mongols
 73 unit_models/_Units/AS_Lamellar_Heavy/textures/AS_Lamellar_mongols.texture
 72 unit_models/_Units/AS_Lamellar_Heavy/textures/AS_Lamellar_normal.texture 
 56 unit_sprites/mongols_Dismounted_Heavy_Archers_sprite.spr
-1
+8 timurids
+74 unit_models/_Units/AS_Lamellar_Heavy/textures/AS_Lamellar_timurids.texture
+72 unit_models/_Units/AS_Lamellar_Heavy/textures/AS_Lamellar_normal.texture 
+57 unit_sprites/timurids_Dismounted_Heavy_Archers_sprite.spr
+2
 7 mongols
 59 unit_models/AttachmentSets/Final Asian_mongols_diff.texture
 59 unit_models/AttachmentSets/Final Asian_mongols_norm.texture 0
+8 timurids
+65 unit_models/AttachmentSets/Final Asian_timurids_jlmp_diff.texture
+65 unit_models/AttachmentSets/Final Asian_timurids_jlmp_norm.texture 0
 1
 4 None
 14 MTW2_Swordsman 0
@@ -21925,15 +21932,22 @@
 74 unit_models/_Units/Mongol_Heavy_Swordsmen/mongol_heavy_swordsmen_lod1.mesh 900
 74 unit_models/_Units/Mongol_Heavy_Swordsmen/mongol_heavy_swordsmen_lod2.mesh 2500 
 74 unit_models/_Units/Mongol_Heavy_Swordsmen/mongol_heavy_swordsmen_lod3.mesh 6400
-1
+2
 7 mongols 
 73 unit_models/_Units/AS_Lamellar_Heavy/textures/AS_Lamellar_mongols.texture 
 72 unit_models/_Units/AS_Lamellar_Heavy/textures/AS_Lamellar_normal.texture 
 60 unit_sprites/mongols_Dismounted_Heavy_Lancers_ug1_sprite.spr 
-1
+8 timurids
+74 unit_models/_Units/AS_Lamellar_Heavy/textures/AS_Lamellar_timurids.texture
+72 unit_models/_Units/AS_Lamellar_Heavy/textures/AS_Lamellar_normal.texture 
+61 unit_sprites/timurids_Dismounted_Heavy_Lancers_ug1_sprite.spr
+2
 7 mongols
 59 unit_models/AttachmentSets/Final Asian_mongols_diff.texture
 59 unit_models/AttachmentSets/Final Asian_mongols_norm.texture 0
+8 timurids
+65 unit_models/AttachmentSets/Final Asian_timurids_jlmp_diff.texture
+65 unit_models/AttachmentSets/Final Asian_timurids_jlmp_norm.texture 0
 1
 4 None
 14 MTW2_Swordsman 0
