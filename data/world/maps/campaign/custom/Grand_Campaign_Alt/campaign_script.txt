@@ -1,0 +1,5272 @@
+;
+; Campaign script
+;====================
+; JLMP 2022
+; May 20
+;
+; 1200 version
+; 1 ypt
+;====================
+;
+script
+
+;==========================================================================================
+; Welcome screens
+;------------------------------------------------------------------------------------------
+
+    monitor_event PreFactionTurnStart not IsFactionAIControlled
+		and I_TurnNumber < 1
+        	and CampaignDifficulty = easy
+        	historic_event 1200welcome
+    terminate_monitor	
+    end_monitor
+
+    monitor_event PreFactionTurnStart not IsFactionAIControlled
+		and I_TurnNumber < 1
+        	and CampaignDifficulty = medium
+        	historic_event 1200welcome2
+    terminate_monitor	
+    end_monitor
+
+    monitor_event PreFactionTurnStart not IsFactionAIControlled
+		and I_TurnNumber < 1
+        	and CampaignDifficulty = hard	
+        	historic_event 1200welcome3
+    terminate_monitor	
+    end_monitor
+
+    monitor_event PreFactionTurnStart not IsFactionAIControlled
+		and I_TurnNumber < 1
+        	and CampaignDifficulty = very_hard
+        	historic_event 1200welcome4
+    terminate_monitor
+    end_monitor
+
+    monitor_event PreFactionTurnStart not IsFactionAIControlled
+		and I_TurnNumber < 1
+        	historic_event welcome_2022
+    terminate_monitor
+    end_monitor
+
+;==========================================================================================
+; Fall of Constantinople, Rome
+;------------------------------------------------------------------------------------------
+
+    declare_counter constantinople_lost
+    declare_counter rome_lost
+
+    monitor_event PreFactionTurnStart FactionIsLocal
+;        if not I_LocalFaction byzantium
+            if I_SettlementOwner Constantinople = byzantium
+                if I_CompareCounter constantinople_lost = 1
+                    add_events
+                        event historic	constantinople_reclaim
+                        date		0
+                        position	213, 92
+                    end_add_events
+                    reveal_tile 213, 92
+                    campaign_wait 0.1
+                    hide_all_revealed_tiles
+                    set_counter constantinople_lost 0
+                end_if
+            end_if
+            if not I_SettlementOwner Constantinople = byzantium
+                and I_CompareCounter constantinople_lost = 0
+                add_events
+                    event historic	constantinople_fell
+                    date		0
+                    position		213, 92
+                end_add_events
+                reveal_tile 213, 92
+                campaign_wait 0.1
+                hide_all_revealed_tiles
+                set_counter constantinople_lost 1
+            end_if
+            if I_SettlementOwner Rome = papal_states
+                if I_CompareCounter rome_lost = 1
+                    add_events
+                        event historic	rome_reclaim
+                        date		0
+                        position	147, 90
+                    end_add_events
+                    reveal_tile 147, 90
+                    campaign_wait 0.1
+                    hide_all_revealed_tiles
+                    set_counter rome_lost 0
+                end_if
+            end_if
+            if not I_SettlementOwner Rome = papal_states
+                and I_CompareCounter rome_lost = 0
+                add_events
+                    event historic	rome_fell
+                    date		0
+                    position		147, 90
+                end_add_events
+                reveal_tile 147, 90
+                campaign_wait 0.1
+                hide_all_revealed_tiles
+                set_counter rome_lost 1
+            end_if
+;        end_if
+    end_monitor
+
+;==========================================================================================
+; 4th crusade besieges Constantinople
+;------------------------------------------------------------------------------------------
+
+monitor_event FactionTurnStart FactionType slave
+	and IsFactionAIControlled
+		if I_TurnNumber = 1
+			siege_settlement 4th_crusade, Constantinople, maintain
+		end_if
+		if I_TurnNumber = 2
+			siege_settlement 4th_crusade, Constantinople, attack
+			terminate_monitor
+		end_if
+end_monitor
+
+;==========================================================================================
+; Some culture specific events
+;------------------------------------------------------------------------------------------
+
+    monitor_event PreFactionTurnStart not IsFactionAIControlled
+		and I_TurnNumber = 52
+        	historic_event inquisition_1252 factions { northern_european, southern_european, hungary, }
+    end_monitor
+
+;==========================================================================================
+; AI Garrison script for all starting capitals + Cordoba, Toledo, Toulouse and Vienna
+;------------------------------------------------------------------------------------------
+
+monitor_event FactionTurnStart FactionType byzantium
+and not I_LocalFaction byzantium
+and I_SettlementOwner Constantinople = byzantium
+and I_SettlementUnderSiege Constantinople
+    	create_unit Constantinople, Southern Peasants, num 1, exp 0, arm 0, wep 0
+    	create_unit Constantinople, S Archer Militia, num 1, exp 0, arm 0, wep 0
+    	create_unit Constantinople, SE Town Militia, num 1, exp 0, arm 0, wep 0
+    	create_unit Constantinople, Greek Firethrower, num 1, exp 0, arm 0, wep 0
+	create_unit Constantinople, Pronoia Infantry, num 1, exp 0, arm 0, wep 0
+end_monitor
+
+monitor_event FactionTurnStart FactionType wales
+and not I_LocalFaction wales
+and I_SettlementOwner Caernarvon = wales
+and I_SettlementUnderSiege Caernarvon
+    	create_unit Caernarvon, Peasants, num 1, exp 0, arm 0, wep 0
+    	create_unit Caernarvon, Helwyr, num 1, exp 0, arm 0, wep 0
+    	create_unit Caernarvon, Welsh Militiamen, num 1, exp 0, arm 0, wep 0
+end_monitor
+
+monitor_event FactionTurnStart FactionType ireland
+and not I_LocalFaction ireland
+and I_SettlementOwner Dublin = ireland
+and I_SettlementUnderSiege Dublin
+    	create_unit Dublin, Peasants, num 1, exp 0, arm 0, wep 0
+    	create_unit Dublin, Ceitherne, num 1, exp 0, arm 0, wep 0
+    	create_unit Dublin, Deisi Javelinmen, num 1, exp 0, arm 0, wep 0
+end_monitor
+
+monitor_event FactionTurnStart FactionType novgorod
+and not I_LocalFaction novgorod
+and I_SettlementOwner Novgorod = novgorod
+and I_SettlementUnderSiege Novgorod
+    	create_unit Novgorod, EE Peasants, num 1, exp 0, arm 0, wep 0
+    	create_unit Novgorod, EE Crossbow Militia, num 1, exp 0, arm 0, wep 0
+    	create_unit Novgorod, EE Town Militia, num 1, exp 0, arm 0, wep 0
+end_monitor
+
+monitor_event FactionTurnStart FactionType teutonic_order
+and not I_LocalFaction teutonic_order
+and I_SettlementOwner Thorn = teutonic_order
+and I_SettlementUnderSiege Thorn
+    	create_unit Thorn, Clergymen, num 1, exp 0, arm 0, wep 0
+    	create_unit Thorn, Crossbow Militia, num 1, exp 0, arm 0, wep 0
+    	create_unit Thorn, Order Militia, num 1, exp 0, arm 0, wep 0
+    	create_unit Thorn, Order Spearmen, num 1, exp 0, arm 0, wep 0
+end_monitor
+
+monitor_event FactionTurnStart FactionType lithuania
+and not I_LocalFaction lithuania
+and I_SettlementOwner Vilnius = lithuania
+and I_SettlementUnderSiege Vilnius
+    	create_unit Vilnius, EE Peasants, num 2, exp 0, arm 0, wep 0
+    	create_unit Vilnius, Baltic Archers, num 1, exp 0, arm 0, wep 0
+    	create_unit Vilnius, Samogitian Axemen, num 1, exp 0, arm 0, wep 0
+end_monitor
+
+monitor_event FactionTurnStart FactionType jerusalem
+and not I_LocalFaction jerusalem
+and I_SettlementOwner Jerusalem = jerusalem
+and I_SettlementUnderSiege Jerusalem
+    	create_unit Jerusalem, Syrian Militia, num 1, exp 0, arm 0, wep 0
+    	create_unit Jerusalem, Sodeer Archers, num 1, exp 0, arm 0, wep 0
+    	create_unit Jerusalem, Frankish Axemen, num 1, exp 0, arm 0, wep 0
+end_monitor
+
+monitor_event FactionTurnStart FactionType antioch
+and not I_LocalFaction antioch
+and I_SettlementOwner Antioch = antioch
+and I_SettlementUnderSiege Antioch
+    	create_unit Antioch, Antioch Militia, num 1, exp 0, arm 0, wep 0
+    	create_unit Antioch, Sodeer Archers, num 1, exp 0, arm 0, wep 0
+    	create_unit Antioch, Edessan Squires, num 1, exp 0, arm 0, wep 0
+end_monitor
+
+monitor_event FactionTurnStart FactionType norway
+and not I_LocalFaction norway
+and I_SettlementOwner Oslo = norway
+and I_SettlementUnderSiege Oslo
+    	create_unit Oslo, Peasants, num 1, exp 0, arm 0, wep 0
+    	create_unit Oslo, Crossbow Militia, num 1, exp 0, arm 0, wep 0
+    	create_unit Oslo, Viking Raiders, num 1, exp 0, arm 0, wep 0
+end_monitor
+
+monitor_event FactionTurnStart FactionType scotland
+and not I_LocalFaction scotland
+and I_SettlementOwner Edinburgh = scotland
+and I_SettlementUnderSiege Edinburgh
+    	create_unit Edinburgh, Peasants, num 1, exp 0, arm 0, wep 0
+    	create_unit Edinburgh, Highland Archers, num 1, exp 0, arm 0, wep 0
+    	create_unit Edinburgh, Scots Pike Militia, num 1, exp 0, arm 0, wep 0
+end_monitor
+
+monitor_event FactionTurnStart FactionType milan
+and not I_LocalFaction milan
+and I_SettlementOwner Milan = milan
+and I_SettlementUnderSiege Milan
+    	create_unit Milan, Peasants, num 1, exp 0, arm 0, wep 0
+    	create_unit Milan, Italian Militia, num 1, exp 0, arm 0, wep 0
+    	create_unit Milan, Genoese Crossbow Militia, num 1, exp 0, arm 0, wep 0
+end_monitor
+
+monitor_event FactionTurnStart FactionType venice
+and not I_LocalFaction venice
+and I_SettlementOwner Venice = venice
+and I_SettlementUnderSiege Venice
+    	create_unit Venice, Italian Militia, num 2, exp 0, arm 0, wep 0
+    	create_unit Venice, Peasant Crossbowmen, num 1, exp 0, arm 0, wep 0
+end_monitor
+
+monitor_event FactionTurnStart FactionType sicily
+and not I_LocalFaction sicily
+and I_SettlementOwner Palermo = sicily
+and I_SettlementUnderSiege Palermo
+    	create_unit Palermo, Southern Peasants, num 1, exp 0, arm 0, wep 0
+    	create_unit Palermo, Italian Militia, num 1, exp 0, arm 0, wep 0
+    	create_unit Palermo, Sicilian Muslim Archers, num 1, exp 0, arm 0, wep 0
+end_monitor
+
+monitor_event FactionTurnStart FactionType spain
+and not I_LocalFaction spain
+and I_SettlementOwner Leon = spain
+and I_SettlementUnderSiege Leon
+    	create_unit Leon, Town Militia, num 1, exp 0, arm 0, wep 0
+    	create_unit Leon, Peasants, num 1, exp 0, arm 0, wep 0
+    	create_unit Leon, Crossbow Militia, num 1, exp 0, arm 0, wep 0
+end_monitor
+
+monitor_event FactionTurnStart FactionType spain
+and not I_LocalFaction spain
+and I_SettlementOwner Toledo = spain
+and I_SettlementUnderSiege Toledo
+    	create_unit Toledo, Peasants, num 1, exp 0, arm 0, wep 0
+    	create_unit Toledo, Javelinmen, num 1, exp 0, arm 0, wep 0
+    	create_unit Toledo, Crossbow Militia, num 1, exp 0, arm 0, wep 0
+end_monitor
+
+monitor_event FactionTurnStart FactionType portugal
+and not I_LocalFaction portugal
+and I_SettlementOwner Lisbon = portugal
+and I_SettlementUnderSiege Lisbon
+    	create_unit Lisbon, Peasants, num 1, exp 0, arm 0, wep 0
+    	create_unit Lisbon, Town Militia, num 1, exp 0, arm 0, wep 0
+    	create_unit Lisbon, Crossbow Militia, num 1, exp 0, arm 0, wep 0
+end_monitor
+
+monitor_event FactionTurnStart FactionType denmark
+and not I_LocalFaction denmark
+and I_SettlementOwner Arhus = denmark
+and I_SettlementUnderSiege Arhus
+    	create_unit Arhus, Peasants, num 1, exp 0, arm 0, wep 0
+    	create_unit Arhus, Town Militia, num 1, exp 0, arm 0, wep 0
+    	create_unit Arhus, Crossbow Militia, num 1, exp 0, arm 0, wep 0
+end_monitor
+
+monitor_event FactionTurnStart FactionType poland
+and not I_LocalFaction poland
+and I_SettlementOwner Cracow = poland
+and I_SettlementUnderSiege Cracow
+    	create_unit Cracow, EE Peasants, num 1, exp 0, arm 0, wep 0
+    	create_unit Cracow, EE Town Militia, num 1, exp 0, arm 0, wep 0
+    	create_unit Cracow, EE Crossbow Militia, num 1, exp 0, arm 0, wep 0
+end_monitor
+
+monitor_event FactionTurnStart FactionType hungary
+and not I_LocalFaction hungary
+and I_SettlementOwner Budapest = hungary
+and I_SettlementUnderSiege Budapest
+    	create_unit Budapest, EE Peasants, num 1, exp 0, arm 0, wep 0
+    	create_unit Budapest, EE Town Militia, num 1, exp 0, arm 0, wep 0
+    	create_unit Budapest, Balkan Archers, num 1, exp 0, arm 0, wep 0
+end_monitor
+
+monitor_event FactionTurnStart FactionType russia
+and not I_LocalFaction russia
+and I_SettlementOwner Kiev = russia
+and I_SettlementUnderSiege Kiev
+    	create_unit Kiev, EE Peasants, num 1, exp 0, arm 0, wep 0
+    	create_unit Kiev, EE Town Militia, num 1, exp 0, arm 0, wep 0
+    	create_unit Kiev, EE Crossbow Militia, num 1, exp 0, arm 0, wep 0
+end_monitor
+
+monitor_event FactionTurnStart FactionType egypt
+and not I_LocalFaction egypt
+and I_SettlementOwner Cairo = egypt
+and I_SettlementUnderSiege Cairo
+    	create_unit Cairo, ME Peasants, num 1, exp 0, arm 0, wep 0
+    	create_unit Cairo, ME Archer Militia, num 1, exp 0, arm 0, wep 0
+    	create_unit Cairo, ME Spear Militia, num 1, exp 0, arm 0, wep 0
+    	create_unit Cairo, Saracen Militia, num 1, exp 0, arm 0, wep 0
+end_monitor
+
+monitor_event FactionTurnStart FactionType france
+and not I_LocalFaction france
+and I_SettlementOwner Paris = france
+and I_SettlementUnderSiege Paris
+    	create_unit Paris, Peasants, num 1, exp 0, arm 0, wep 0
+    	create_unit Paris, Crossbow Militia, num 1, exp 0, arm 0, wep 0
+    	create_unit Paris, Town Militia, num 1, exp 0, arm 0, wep 0
+end_monitor
+
+monitor_event FactionTurnStart FactionType france
+and not I_LocalFaction france
+and I_SettlementOwner Toulouse = france
+and I_SettlementUnderSiege Toulouse
+    	create_unit Toulouse, Spear Militia, num 1, exp 0, arm 0, wep 0
+    	create_unit Toulouse, Crossbow Militia, num 1, exp 0, arm 0, wep 0
+end_monitor
+
+monitor_event FactionTurnStart FactionType england
+and not I_LocalFaction england
+and I_SettlementOwner London = england
+and I_SettlementUnderSiege London
+    	create_unit London, Peasants, num 1, exp 0, arm 0, wep 0
+    	create_unit London, Billmen, num 1, exp 0, arm 0, wep 0
+    	create_unit London, Archer Militia, num 1, exp 0, arm 0, wep 0
+end_monitor
+
+monitor_event FactionTurnStart FactionType turks
+and not I_LocalFaction turks
+and I_SettlementOwner Iconium = turks
+and I_SettlementUnderSiege Iconium
+    	create_unit Iconium, ME Peasants, num 1, exp 0, arm 0, wep 0
+    	create_unit Iconium, Dismounted Hasham, num 1, exp 0, arm 0, wep 0
+    	create_unit Iconium, Turkish Crossbowmen, num 1, exp 0, arm 0, wep 0
+end_monitor
+
+monitor_event FactionTurnStart FactionType moors
+and not I_LocalFaction moors
+and I_SettlementOwner Fez = moors
+and I_SettlementUnderSiege Fez
+    	create_unit Fez, ME Peasants, num 1, exp 0, arm 0, wep 0
+    	create_unit Fez, ME Crossbow Militia, num 1, exp 0, arm 0, wep 0
+    	create_unit Fez, Urban Militia, num 1, exp 0, arm 0, wep 0
+end_monitor
+
+monitor_event FactionTurnStart FactionType moors
+and not I_LocalFaction moors
+and I_SettlementOwner Cordoba = moors
+and I_SettlementUnderSiege Cordoba
+    	create_unit Cordoba, ME Peasant Crossbowmen, num 1, exp 0, arm 0, wep 0
+    	create_unit Cordoba, Urban Militia, num 1, exp 0, arm 0, wep 0
+end_monitor
+
+monitor_event FactionTurnStart FactionType hre
+and not I_LocalFaction hre
+and I_SettlementOwner Frankfurt = hre
+and I_SettlementUnderSiege Frankfurt
+    	create_unit Frankfurt, Peasants, num 1, exp 0, arm 0, wep 0
+    	create_unit Frankfurt, Town Militia, num 1, exp 0, arm 0, wep 0
+    	create_unit Frankfurt, Crossbow Militia, num 1, exp 0, arm 0, wep 0
+end_monitor
+
+monitor_event FactionTurnStart FactionType hre
+and not I_LocalFaction hre
+and I_SettlementOwner Vienna = hre
+and I_SettlementUnderSiege Vienna
+    	create_unit Vienna, Town Militia, num 1, exp 0, arm 0, wep 0
+    	create_unit Vienna, Crossbow Militia, num 1, exp 0, arm 0, wep 0
+end_monitor
+
+monitor_event FactionTurnStart FactionType papal_states
+and not I_LocalFaction papal_states
+and I_SettlementOwner Rome = papal_states
+and I_SettlementUnderSiege Rome
+    	create_unit Rome, Papal Guard, num 1, exp 0, arm 0, wep 0
+    	create_unit Rome, Swiss Guard, num 1, exp 0, arm 0, wep 0
+end_monitor
+
+;==========================================================================================
+; Loot script, inspired by DaC
+;------------------------------------------------------------------------------------------
+
+    monitor_event PostBattle FactionIsLocal
+        and WonBattle
+        and WasAttacker
+	and not I_ConflictType Naval
+	and not I_ConflictType Siege
+        and BattleSuccess = crushing
+        console_command add_money 600
+        historic_event loot_ai
+    end_monitor
+
+    monitor_event PostBattle FactionIsLocal
+        and WonBattle
+        and WasAttacker
+	and not I_ConflictType Naval
+	and not I_ConflictType Siege
+        and BattleSuccess < crushing
+        and BattleSuccess > close
+	and I_BattleEnemyArmyNumberOfUnits > 2
+        console_command add_money 400
+        historic_event loot_ai
+    end_monitor
+
+    monitor_event PostBattle FactionIsLocal
+        and WonBattle
+        and not WasAttacker
+	and not I_ConflictType Naval
+	and not I_ConflictType Siege
+        and BattleSuccess = crushing
+        and RandomPercent <= 60
+        console_command add_money 500
+        historic_event loot_ai
+    end_monitor
+
+    monitor_event PostBattle FactionIsLocal
+        and WonBattle
+        and not WasAttacker
+	and not I_ConflictType Naval
+	and not I_ConflictType Siege
+        and BattleSuccess < crushing
+        and BattleSuccess > close
+        and RandomPercent <= 60
+        console_command add_money 300
+        historic_event loot_ai
+    end_monitor
+
+    monitor_event PostBattle FactionIsLocal
+        and not WonBattle
+	and WasAttacker
+	and not I_ConflictType Naval
+	and not I_ConflictType Siege
+        console_command add_money -300
+        historic_event loot_player
+    end_monitor
+
+    monitor_event PostBattle FactionIsLocal
+        and not WonBattle
+	and not WasAttacker
+	and not I_ConflictType Naval
+	and not I_ConflictType Siege
+	and I_BattlePlayerArmyNumberOfUnits > 1
+	and I_BattlePlayerArmyNumberOfUnits <= 4
+        console_command add_money -300
+        historic_event loot_player
+    end_monitor
+
+    monitor_event PostBattle FactionIsLocal
+        and not WonBattle
+	and not WasAttacker
+	and not I_ConflictType Naval
+	and not I_ConflictType Siege
+	and I_BattlePlayerArmyNumberOfUnits > 4
+	and I_BattlePlayerArmyNumberOfUnits <= 10
+        console_command add_money -400
+        historic_event loot_player
+    end_monitor
+
+    monitor_event PostBattle FactionIsLocal
+        and not WonBattle
+	and not WasAttacker
+	and not I_ConflictType Naval
+	and not I_ConflictType Siege
+	and I_BattlePlayerArmyNumberOfUnits > 10
+        console_command add_money -500
+        historic_event loot_player
+    end_monitor
+
+;==========================================================================================
+; Capital change costs and event - taken from SSHIP
+;------------------------------------------------------------------------------------------
+
+    monitor_event FactionNewCapital not IsFactionAIControlled
+	and not I_HotseatEnabled
+	historic_event capital_change
+	console_command add_money -1000
+    end_monitor
+
+;==========================================================================================	
+; Difficulty counter - adds kings_purse amount to AI, adapted from SSHIP
+;------------------------------------------------------------------------------------------
+
+    monitor_event PreFactionTurnStart not IsFactionAIControlled
+        and CampaignDifficulty = easy
+        set_event_counter DifficultyLevel 1
+        terminate_monitor
+    end_monitor
+
+
+    monitor_event PreFactionTurnStart not IsFactionAIControlled
+        and CampaignDifficulty = medium
+
+        set_event_counter DifficultyLevel 2
+
+        if I_IsFactionAIControlled england
+            increment_kings_purse england 1600
+        end_if
+
+        if I_IsFactionAIControlled france
+            increment_kings_purse france 1500
+        end_if
+
+        if I_IsFactionAIControlled hre
+            increment_kings_purse hre 1500
+        end_if
+
+        if I_IsFactionAIControlled spain
+            increment_kings_purse spain 1300
+        end_if
+
+        if I_IsFactionAIControlled venice
+            increment_kings_purse venice 1500
+        end_if
+
+        if I_IsFactionAIControlled sicily
+            increment_kings_purse sicily 1400
+        end_if
+
+        if I_IsFactionAIControlled wales
+            increment_kings_purse wales 1300
+        end_if
+
+        if I_IsFactionAIControlled ireland
+            increment_kings_purse ireland 1300
+        end_if
+
+        if I_IsFactionAIControlled scotland
+            increment_kings_purse scotland 1500
+        end_if
+
+        if I_IsFactionAIControlled denmark
+            increment_kings_purse denmark 1500
+        end_if
+
+        if I_IsFactionAIControlled portugal
+            increment_kings_purse portugal 1400
+        end_if
+
+        if I_IsFactionAIControlled poland
+            increment_kings_purse poland 1500
+        end_if
+
+        if I_IsFactionAIControlled hungary
+            increment_kings_purse hungary 1500
+        end_if
+
+        if I_IsFactionAIControlled russia
+            increment_kings_purse russia 1500
+        end_if
+
+        if I_IsFactionAIControlled moors
+            increment_kings_purse moors 1600
+        end_if
+
+        if I_IsFactionAIControlled turks
+            increment_kings_purse turks 1600
+        end_if
+
+        if I_IsFactionAIControlled novgorod
+            increment_kings_purse novgorod 1500
+        end_if
+
+        if I_IsFactionAIControlled egypt
+            increment_kings_purse egypt 1600
+        end_if
+
+        if I_IsFactionAIControlled byzantium
+            increment_kings_purse byzantium 1500
+        end_if
+
+        if I_IsFactionAIControlled jerusalem
+            increment_kings_purse jerusalem 1100
+        end_if
+
+        if I_IsFactionAIControlled teutonic_order
+            increment_kings_purse teutonic_order 1500
+        end_if
+
+        if I_IsFactionAIControlled antioch
+            increment_kings_purse antioch 1000
+        end_if
+
+        if I_IsFactionAIControlled norway
+            increment_kings_purse norway 1500
+        end_if
+
+        if I_IsFactionAIControlled lithuania
+            increment_kings_purse lithuania 1500
+        end_if
+
+        if I_IsFactionAIControlled milan
+            increment_kings_purse milan 1300
+        end_if
+
+		increment_kings_purse mongols 4000
+
+        increment_kings_purse timurids 4000
+
+        increment_kings_purse slave 400
+
+        if I_IsFactionAIControlled papal_states
+            increment_kings_purse papal_states 500
+        end_if
+
+        terminate_monitor
+    end_monitor
+
+
+    monitor_event PreFactionTurnStart not IsFactionAIControlled
+        and CampaignDifficulty = hard
+
+        set_event_counter DifficultyLevel 3
+
+        if I_IsFactionAIControlled england
+            increment_kings_purse england 2300
+        end_if
+
+        if I_IsFactionAIControlled france
+            increment_kings_purse france 2200
+        end_if
+
+        if I_IsFactionAIControlled hre
+            increment_kings_purse hre 2300
+        end_if
+
+        if I_IsFactionAIControlled spain
+            increment_kings_purse spain 2200
+        end_if
+
+        if I_IsFactionAIControlled venice
+            increment_kings_purse venice 2200
+        end_if
+
+        if I_IsFactionAIControlled sicily
+            increment_kings_purse sicily 1900
+        end_if
+
+        if I_IsFactionAIControlled wales
+            increment_kings_purse wales 1800
+        end_if
+
+        if I_IsFactionAIControlled ireland
+            increment_kings_purse ireland 1800
+        end_if
+
+        if I_IsFactionAIControlled scotland
+            increment_kings_purse scotland 2000
+        end_if
+
+        if I_IsFactionAIControlled denmark
+            increment_kings_purse denmark 2100
+        end_if
+
+        if I_IsFactionAIControlled portugal
+            increment_kings_purse portugal 1900
+        end_if
+
+        if I_IsFactionAIControlled poland
+            increment_kings_purse poland 2100
+        end_if
+
+        if I_IsFactionAIControlled hungary
+            increment_kings_purse hungary 2100
+        end_if
+
+        if I_IsFactionAIControlled russia
+            increment_kings_purse russia 2200
+        end_if
+
+        if I_IsFactionAIControlled moors
+            increment_kings_purse moors 2700
+        end_if
+
+        if I_IsFactionAIControlled turks
+            increment_kings_purse turks 2800
+        end_if
+
+        if I_IsFactionAIControlled novgorod
+            increment_kings_purse novgorod 2100
+        end_if
+
+        if I_IsFactionAIControlled egypt
+            increment_kings_purse egypt 2800
+        end_if
+
+        if I_IsFactionAIControlled byzantium
+            increment_kings_purse byzantium 2300
+        end_if
+
+        if I_IsFactionAIControlled jerusalem
+            increment_kings_purse jerusalem 1600
+        end_if
+
+        if I_IsFactionAIControlled teutonic_order
+            increment_kings_purse teutonic_order 2300
+        end_if
+
+        if I_IsFactionAIControlled antioch
+            increment_kings_purse antioch 1500
+        end_if
+
+        if I_IsFactionAIControlled norway
+            increment_kings_purse norway 2200
+        end_if
+
+        if I_IsFactionAIControlled lithuania
+            increment_kings_purse lithuania 2300
+        end_if
+
+        if I_IsFactionAIControlled milan
+            increment_kings_purse milan 1900
+        end_if
+
+		increment_kings_purse mongols 5000
+
+        increment_kings_purse timurids 5000
+
+        increment_kings_purse slave 500
+
+        if I_IsFactionAIControlled papal_states
+            increment_kings_purse papal_states 800
+        end_if
+
+        terminate_monitor
+    end_monitor
+
+
+    monitor_event PreFactionTurnStart not IsFactionAIControlled
+        and CampaignDifficulty = very_hard
+
+        set_event_counter DifficultyLevel 4
+
+        if I_IsFactionAIControlled england
+            increment_kings_purse england 2700
+        end_if
+
+        if I_IsFactionAIControlled france
+            increment_kings_purse france 2600
+        end_if
+
+        if I_IsFactionAIControlled hre
+            increment_kings_purse hre 2600
+        end_if
+
+        if I_IsFactionAIControlled spain
+            increment_kings_purse spain 2600
+        end_if
+
+        if I_IsFactionAIControlled venice
+            increment_kings_purse venice 2600
+        end_if
+
+        if I_IsFactionAIControlled sicily
+            increment_kings_purse sicily 2300
+        end_if
+
+        if I_IsFactionAIControlled wales
+            increment_kings_purse wales 2200
+        end_if
+
+        if I_IsFactionAIControlled ireland
+            increment_kings_purse ireland 2200
+        end_if
+
+        if I_IsFactionAIControlled scotland
+            increment_kings_purse scotland 2400
+        end_if
+
+        if I_IsFactionAIControlled denmark
+            increment_kings_purse denmark 2500
+        end_if
+
+        if I_IsFactionAIControlled portugal
+            increment_kings_purse portugal 2300
+        end_if
+
+        if I_IsFactionAIControlled poland
+            increment_kings_purse poland 2500
+        end_if
+
+        if I_IsFactionAIControlled hungary
+            increment_kings_purse hungary 2500
+        end_if
+
+        if I_IsFactionAIControlled russia
+            increment_kings_purse russia 2600
+        end_if
+
+        if I_IsFactionAIControlled moors
+            increment_kings_purse moors 3100
+        end_if
+
+        if I_IsFactionAIControlled turks
+            increment_kings_purse turks 3300
+        end_if
+
+        if I_IsFactionAIControlled novgorod
+            increment_kings_purse novgorod 2400
+        end_if
+
+        if I_IsFactionAIControlled egypt
+            increment_kings_purse egypt 3200
+        end_if
+
+        if I_IsFactionAIControlled byzantium
+            increment_kings_purse byzantium 2700
+        end_if
+
+        if I_IsFactionAIControlled jerusalem
+            increment_kings_purse jerusalem 1900
+        end_if
+
+        if I_IsFactionAIControlled teutonic_order
+            increment_kings_purse teutonic_order 2600
+        end_if
+
+        if I_IsFactionAIControlled antioch
+            increment_kings_purse antioch 1800
+        end_if
+
+        if I_IsFactionAIControlled norway
+            increment_kings_purse norway 2600
+        end_if
+
+        if I_IsFactionAIControlled lithuania
+            increment_kings_purse lithuania 2700
+        end_if
+
+        if I_IsFactionAIControlled milan
+            increment_kings_purse milan 2300
+        end_if
+
+		increment_kings_purse mongols 6000
+
+        increment_kings_purse timurids 6000
+
+        increment_kings_purse slave 600
+
+        if I_IsFactionAIControlled papal_states
+            increment_kings_purse papal_states 1100
+        end_if
+
+        terminate_monitor
+    end_monitor
+
+;==========================================================================================
+; 4zumi's debt script
+;------------------------------------------------------------------------------------------
+
+monitor_event FactionTurnStart FactionType england
+	and IsFactionAIControlled
+	and Treasury <= -1
+	and FactionIncome < 0
+		add_money england -2147483647
+		add_money england 2147483647
+		add_money england 200
+		set_event_counter ai_in_debt 1
+end_monitor
+
+monitor_event FactionTurnStart FactionType france
+	and IsFactionAIControlled
+	and Treasury <= -1
+	and FactionIncome < 0
+		add_money france -2147483647
+		add_money france 2147483647
+		add_money france 200
+		set_event_counter ai_in_debt 1
+end_monitor
+
+monitor_event FactionTurnStart FactionType hre
+	and IsFactionAIControlled
+	and Treasury <= -1
+	and FactionIncome < 0
+		add_money hre -2147483647
+		add_money hre 2147483647
+		add_money hre 200
+		set_event_counter ai_in_debt 1
+end_monitor
+
+monitor_event FactionTurnStart FactionType spain
+	and IsFactionAIControlled
+	and Treasury <= -1
+	and FactionIncome < 0
+		add_money spain -2147483647
+		add_money spain 2147483647
+		add_money spain 200
+		set_event_counter ai_in_debt 1
+end_monitor
+
+monitor_event FactionTurnStart FactionType venice
+	and IsFactionAIControlled
+	and Treasury <= -1
+	and FactionIncome < 0
+		add_money venice -2147483647
+		add_money venice 2147483647
+		add_money venice 200
+		set_event_counter ai_in_debt 1
+end_monitor
+
+monitor_event FactionTurnStart FactionType sicily
+	and IsFactionAIControlled
+	and Treasury <= -1
+	and FactionIncome < 0
+		add_money sicily -2147483647
+		add_money sicily 2147483647
+		add_money sicily 200
+		set_event_counter ai_in_debt 1
+end_monitor
+
+monitor_event FactionTurnStart FactionType wales
+	and IsFactionAIControlled
+	and Treasury <= -1
+	and FactionIncome < 0
+		add_money wales -2147483647
+		add_money wales 2147483647
+		add_money wales 200
+		set_event_counter ai_in_debt 1
+end_monitor
+
+monitor_event FactionTurnStart FactionType ireland
+	and IsFactionAIControlled
+	and Treasury <= -1
+	and FactionIncome < 0
+		add_money ireland -2147483647
+		add_money ireland 2147483647
+		add_money ireland 200
+		set_event_counter ai_in_debt 1
+end_monitor
+
+monitor_event FactionTurnStart FactionType scotland
+	and IsFactionAIControlled
+	and Treasury <= -1
+	and FactionIncome < 0
+		add_money scotland -2147483647
+		add_money scotland 2147483647
+		add_money scotland 200
+		set_event_counter ai_in_debt 1
+end_monitor
+
+monitor_event FactionTurnStart FactionType denmark
+	and IsFactionAIControlled
+	and Treasury <= -1
+	and FactionIncome < 0
+		add_money denmark -2147483647
+		add_money denmark 2147483647
+		add_money denmark 200
+		set_event_counter ai_in_debt 1
+end_monitor
+
+monitor_event FactionTurnStart FactionType portugal
+	and IsFactionAIControlled
+	and Treasury <= -1
+	and FactionIncome < 0
+		add_money portugal -2147483647
+		add_money portugal 2147483647
+		add_money portugal 200
+		set_event_counter ai_in_debt 1
+end_monitor
+
+monitor_event FactionTurnStart FactionType poland
+	and IsFactionAIControlled
+	and Treasury <= -1
+	and FactionIncome < 0
+		add_money poland -2147483647
+		add_money poland 2147483647
+		add_money poland 200
+		set_event_counter ai_in_debt 1
+end_monitor
+
+monitor_event FactionTurnStart FactionType hungary
+	and IsFactionAIControlled
+	and Treasury <= -1
+	and FactionIncome < 0
+		add_money hungary -2147483647
+		add_money hungary 2147483647
+		add_money hungary 200
+		set_event_counter ai_in_debt 1
+end_monitor
+
+monitor_event FactionTurnStart FactionType moors
+	and IsFactionAIControlled
+	and Treasury <= -1
+	and FactionIncome < 0
+		add_money moors -2147483647
+		add_money moors 2147483647
+		add_money moors 200
+		set_event_counter ai_in_debt 1
+end_monitor
+
+monitor_event FactionTurnStart FactionType turks
+	and IsFactionAIControlled
+	and Treasury <= -1
+	and FactionIncome < 0
+		add_money turks -2147483647
+		add_money turks 2147483647
+		add_money turks 200
+		set_event_counter ai_in_debt 1
+end_monitor
+
+monitor_event FactionTurnStart FactionType novgorod
+	and IsFactionAIControlled
+	and Treasury <= -1
+	and FactionIncome < 0
+		add_money novgorod -2147483647
+		add_money novgorod 2147483647
+		add_money novgorod 200
+		set_event_counter ai_in_debt 1
+end_monitor
+
+monitor_event FactionTurnStart FactionType egypt
+	and IsFactionAIControlled
+	and Treasury <= -1
+	and FactionIncome < 0
+		add_money egypt -2147483647
+		add_money egypt 2147483647
+		add_money egypt 200
+		set_event_counter ai_in_debt 1
+end_monitor
+
+monitor_event FactionTurnStart FactionType byzantium
+	and IsFactionAIControlled
+	and Treasury <= -1
+	and FactionIncome < 0
+		add_money byzantium -2147483647
+		add_money byzantium 2147483647
+		add_money byzantium 200
+		set_event_counter ai_in_debt 1
+end_monitor
+
+monitor_event FactionTurnStart FactionType jerusalem
+	and IsFactionAIControlled
+	and Treasury <= -1
+	and FactionIncome < 0
+		add_money jerusalem -2147483647
+		add_money jerusalem 2147483647
+		add_money jerusalem 200
+		set_event_counter ai_in_debt 1
+end_monitor
+
+monitor_event FactionTurnStart FactionType teutonic_order
+	and IsFactionAIControlled
+	and Treasury <= -1
+	and FactionIncome < 0
+		add_money teutonic_order -2147483647
+		add_money teutonic_order 2147483647
+		add_money teutonic_order 200
+		set_event_counter ai_in_debt 1
+end_monitor
+
+monitor_event FactionTurnStart FactionType antioch
+	and IsFactionAIControlled
+	and Treasury <= -1
+	and FactionIncome < 0
+		add_money antioch -2147483647
+		add_money antioch 2147483647
+		add_money antioch 200
+		set_event_counter ai_in_debt 1
+end_monitor
+
+monitor_event FactionTurnStart FactionType norway
+	and IsFactionAIControlled
+	and Treasury <= -1
+	and FactionIncome < 0
+		add_money norway -2147483647
+		add_money norway 2147483647
+		add_money norway 200
+		set_event_counter ai_in_debt 1
+end_monitor
+
+monitor_event FactionTurnStart FactionType lithuania
+	and IsFactionAIControlled
+	and Treasury <= -1
+	and FactionIncome < 0
+		add_money lithuania -2147483647
+		add_money lithuania 2147483647
+		add_money lithuania 200
+		set_event_counter ai_in_debt 1
+end_monitor
+
+monitor_event FactionTurnStart FactionType milan
+	and IsFactionAIControlled
+	and Treasury <= -1
+	and FactionIncome < 0
+		add_money milan -2147483647
+		add_money milan 2147483647
+		add_money milan 200
+		set_event_counter ai_in_debt 1
+end_monitor
+
+monitor_event FactionTurnEnd
+		set_event_counter ai_in_debt 0
+end_monitor
+
+;==========================================================================================
+; Leader death popup - adapted from SS6.4 + limited info to relevant factions
+;------------------------------------------------------------------------------------------
+
+    monitor_event BecomesFactionLeader FactionType england
+        and not FactionIsLocal
+        historic_event england_king_event factions { france, scotland, wales, ireland, hre, norway, denmark, }
+    end_monitor
+
+    monitor_event BecomesFactionLeader FactionType hre
+        and not FactionIsLocal
+        historic_event hre_king_event factions { france, poland, denmark, norway, milan, venice, teutonic_order, hungary, england, }
+    end_monitor
+
+    monitor_event BecomesFactionLeader FactionType france
+        and not FactionIsLocal
+        historic_event france_king_event factions { spain, portugal, england, wales, scotland, ireland, milan, venice, hre, denmark, jerusalem, antioch, }
+    end_monitor
+
+    monitor_event BecomesFactionLeader FactionType spain
+        and not FactionIsLocal
+        historic_event spain_king_event factions { portugal, moors, sicily, milan, france, venice, }
+    end_monitor
+
+    monitor_event BecomesFactionLeader FactionType venice
+        and not FactionIsLocal
+        historic_event venice_king_event factions { hre, sicily, milan, hungary, byzantium, turks, antioch, jerusalem, egypt, }
+    end_monitor
+
+    monitor_event BecomesFactionLeader FactionType sicily
+        and not FactionIsLocal
+        historic_event sicily_king_event factions { spain, milan, venice, moors, egypt, byzantium, antioch, jerusalem, }
+    end_monitor
+
+    monitor_event BecomesFactionLeader FactionType wales
+        and not FactionIsLocal
+        historic_event wales_king_event factions { france, scotland, england, ireland, norway, }
+    end_monitor
+
+    monitor_event BecomesFactionLeader FactionType ireland
+        and not FactionIsLocal
+        historic_event ireland_king_event factions { france, scotland, england, wales, norway, }
+    end_monitor
+
+    monitor_event BecomesFactionLeader FactionType scotland
+        and not FactionIsLocal
+        historic_event scotland_king_event factions { france, wales, england, ireland, norway, }
+    end_monitor
+
+    monitor_event BecomesFactionLeader FactionType denmark
+        and not FactionIsLocal
+        historic_event denmark_king_event factions { england, norway, teutonic_order, poland, hre, novgorod, }
+    end_monitor
+
+    monitor_event BecomesFactionLeader FactionType portugal
+        and not FactionIsLocal
+        historic_event portugal_king_event factions { spain, moors, sicily, milan, france, }
+    end_monitor
+
+    monitor_event BecomesFactionLeader FactionType poland
+        and not FactionIsLocal
+        historic_event poland_king_event factions { hre, hungary, novgorod, russia, teutonic_order, denmark, lithuania, }
+    end_monitor
+
+    monitor_event BecomesFactionLeader FactionType hungary
+        and not FactionIsLocal
+        historic_event hungary_king_event factions { hre, poland, venice, russia, byzantium, sicily, }
+    end_monitor
+
+    monitor_event BecomesFactionLeader FactionType russia
+        and not FactionIsLocal
+        historic_event russia_king_event factions { byzantium, novgorod, lithuania, poland, turks, hungary, }
+    end_monitor
+
+    monitor_event BecomesFactionLeader FactionType moors
+        and not FactionIsLocal
+        historic_event moors_king_event factions { egypt, turks, spain, portugal, sicily, milan, }
+    end_monitor
+
+    monitor_event BecomesFactionLeader FactionType turks
+        and not FactionIsLocal
+        historic_event turks_king_event factions { antioch, jerusalem, moors, egypt, byzantium, russia, venice, }
+    end_monitor
+
+    monitor_event BecomesFactionLeader FactionType novgorod
+        and not FactionIsLocal
+        historic_event novgorod_king_event factions { teutonic_order, norway, byzantium, russia, lithuania, poland, }
+    end_monitor
+
+    monitor_event BecomesFactionLeader FactionType teutonic_order
+        and not FactionIsLocal
+        historic_event teutonic_order_king_event factions { norway, hre, denmark, lithuania, poland, novgorod, }
+    end_monitor
+
+    monitor_event BecomesFactionLeader FactionType egypt
+        and not FactionIsLocal
+        historic_event egypt_king_event factions { antioch, jerusalem, turks, moors, byzantium, sicily, venice, }
+    end_monitor
+
+    monitor_event BecomesFactionLeader FactionType byzantium
+        and not FactionIsLocal
+        historic_event byzantium_king_event factions { antioch, jerusalem, turks, egypt, hungary, russia, novgorod, venice, sicily, milan, }
+    end_monitor
+
+    monitor_event BecomesFactionLeader FactionType jerusalem
+        and not FactionIsLocal
+        historic_event jerusalem_king_event factions { antioch, egypt, turks, venice, sicily, byzantium, milan, france, }
+    end_monitor
+
+    monitor_event BecomesFactionLeader FactionType antioch
+        and not FactionIsLocal
+        historic_event antioch_king_event factions { jerusalem, egypt, turks, venice, sicily, byzantium, milan, france, }
+    end_monitor	
+
+    monitor_event BecomesFactionLeader FactionType norway
+        and not FactionIsLocal
+        historic_event norway_king_event factions { england, denmark, teutonic_order, hre, novgorod, scotland, ireland, }
+    end_monitor
+
+    monitor_event BecomesFactionLeader FactionType lithuania
+        and not FactionIsLocal
+        historic_event lithuania_king_event factions { teutonic_order, poland, novgorod, russia, }
+    end_monitor
+
+    monitor_event BecomesFactionLeader FactionType milan
+        and not FactionIsLocal
+        historic_event milan_king_event factions { france, venice, sicily, hungary, hre, jerusalem, antioch, moors, egypt, }
+    end_monitor
+
+    monitor_event BecomesFactionLeader FactionType mongols
+        and not FactionIsLocal
+        historic_event mongols_king_event
+    end_monitor
+
+    monitor_event BecomesFactionLeader FactionType timurids
+        and not FactionIsLocal
+        historic_event timurids_king_event
+    end_monitor
+
+;==========================================================================================
+; Ageing script (1 turn = 1 year) DISABLED cuz devastation
+;------------------------------------------------------------------------------------------
+;declare_counter season
+;monitor_event PreFactionTurnStart FactionIsLocal
+;    inc_counter season 1
+;    if I_CompareCounter season == 1
+;        console_command season summer
+;    end_if;
+;
+;    if I_CompareCounter season == 2
+;        console_command season winter
+;        set_counter season 0
+;    end_if
+;end_monitor
+;
+;monitor_event FactionTurnEnd FactionType slave
+;    console_command season winter
+;end_monitor
+
+;===============================================================
+;=================== ORIGINAL SCRIPTS BELOW ====================
+;===============================================================
+
+	;setup some event counters
+	monitor_event FactionTurnStart
+	
+		;setup LITHUANIA CONVERSION counters
+		
+		add_events
+			event	counter	lithuania_conversion_accepted
+			event	counter	lithuania_conversion_declined
+			event	counter lithuania_conversion_timer
+	 		date	0
+	 	end_add_events
+
+		generate_random_counter	lithuania_conversion_timer 0 25
+		set_event_counter lithuania_conversion_accepted 0
+		set_event_counter lithuania_conversion_declined 0
+		
+
+		;setup HANSEATIC LEAGUE counters
+
+		add_events
+			event	counter	hansaetic_formation_timer
+			event	counter	hanseatic_constructed
+	 		date	0
+	 	end_add_events
+		
+		generate_random_counter	hanseatic_formation_timer 0 10 		
+		set_event_counter hanseatic_constructed 0					;DONT RENAME - counter referenced by name in export_descr_guilds
+
+		;setup TECH TREE counters
+		
+		add_events
+			event	counter	pagan_lithuania  		;DONT RENAME - counter referenced by name in export_descr_buildings
+			event	counter	not_pagan_lithuania		;DONT RENAME - counter referenced by name in export_descr_buildings
+			event	counter not_teutonic			;DONT RENAME - counter referenced by name in export_descr_buildings
+	 		date	0
+	 	end_add_events
+		
+		set_event_counter pagan_lithuania 0
+		set_event_counter not_pagan_lithuania 0
+		set_event_counter not_teutonic 0
+	
+		terminate_monitor
+	
+	end_monitor
+
+	;------------------- TECHTREE -------------------;
+	
+	monitor_event PreFactionTurnStart not FactionType lithuania
+		and not FactionType teutonic_order
+		
+		set_event_counter pagan_lithuania 0
+		set_event_counter not_pagan_lithuania 1
+		set_event_counter not_teutonic 1
+		
+	end_monitor
+	
+	monitor_event PreFactionTurnStart FactionType lithuania
+		
+		set_event_counter pagan_lithuania 1
+		set_event_counter not_pagan_lithuania 0
+		set_event_counter not_teutonic 1
+		
+		if I_EventCounter lithuania_conversion_accepted = 1
+			set_event_counter pagan_lithuania 0
+			set_event_counter not_pagan_lithuania 1
+		end_if
+		
+			
+	end_monitor
+	
+	monitor_event PreFactionTurnStart FactionType teutonic_order		
+		
+		set_event_counter not_teutonic 0
+		set_event_counter pagan_lithuania 0
+		set_event_counter not_pagan_lithuania 1
+		
+	end_monitor
+	
+	;set counters on FactionTurnStart once only to ensure correct tech tree options are present at turn 0
+	
+	monitor_event FactionTurnStart not FactionType lithuania
+		and not FactionType teutonic_order
+		
+		set_event_counter pagan_lithuania 0
+		set_event_counter not_pagan_lithuania 1
+		set_event_counter not_teutonic 1
+		
+		terminate_monitor
+		
+	end_monitor
+	
+	monitor_event FactionTurnStart FactionType lithuania
+		
+		set_event_counter pagan_lithuania 1
+		set_event_counter not_pagan_lithuania 0
+		set_event_counter not_teutonic 1
+		
+		if I_EventCounter lithuania_conversion_accepted = 1
+			set_event_counter pagan_lithuania 0
+			set_event_counter not_pagan_lithuania 1
+		end_if
+		
+		terminate_monitor
+			
+	end_monitor
+	
+	monitor_event FactionTurnStart FactionType teutonic_order		
+		
+		set_event_counter not_teutonic 0
+		set_event_counter pagan_lithuania 0
+		set_event_counter not_pagan_lithuania 1
+		
+		terminate_monitor
+		
+	end_monitor
+	
+	
+	;teutonic_order does not allow the brothel/tavern chain in their cities
+	monitor_event GeneralCaptureSettlement FactionType teutonic_order
+		
+		destroy_buildings teutonic_order taverns true
+	
+	end_monitor
+	
+	monitor_event GiveSettlement TargetFactionType teutonic_order
+	
+		destroy_buildings teutonic_order taverns true
+	
+	end_monitor
+	
+	monitor_event CityRebels TargetFactionType teutonic_order
+	
+		destroy_buildings teutonic_order taverns true
+		
+	end_monitor
+	
+	monitor_event GovernorCityRebels TargetFactionType teutonic_order
+	
+		destroy_buildings teutonic_order taverns true
+		
+	end_monitor
+	
+	monitor_event FactionTurnStart FactionType teutonic_order
+	
+		destroy_buildings teutonic_order taverns true
+		
+	end_monitor
+	
+	;------------------- LITHUANIA CONVERSION TO CATHOLICISM -------------------;
+	
+	;increment the timer for conversion offer
+	monitor_event FactionTurnStart FactionType lithuania
+	
+			inc_event_counter lithuania_conversion_timer 1
+			
+			if I_EventCounter lithuania_conversion_accepted = 1
+				terminate_monitor
+			end_if
+			
+	end_monitor
+	
+	;offer the conversion to Lithuania if the correct conditions are met
+	
+	monitor_event FactionTurnStart FactionType lithuania
+	
+		if I_NumberOfSettlements lithuania < 5
+			and I_EventCounter lithuania_conversion_timer >= 37
+			and I_EventCounter lithuania_conversion_accepted = 0
+			
+			;offer conversion to christianity
+			historic_event lithuania_conversion true factions { lithuania, }
+			
+			;if AI random chance to accept
+			if I_IsFactionAIControlled lithuania
+			
+				generate_random_counter	random_accept 0 2
+				if I_EventCounter random_accept < 2
+					set_event_counter lithuania_conversion_accepted 1
+				end_if
+				
+			end_if
+			
+			terminate_monitor
+			
+		end_if
+		
+		if I_EventCounter lithuania_conversion_timer >= 65
+			and I_EventCounter lithuania_conversion_accepted = 0
+			
+			;offer conversion to christianity
+			historic_event lithuania_conversion true factions { lithuania, }
+			
+			;if AI random chance to accept
+			if I_IsFactionAIControlled lithuania
+			
+				generate_random_counter	random_accept 0 2
+				if I_EventCounter random_accept < 2
+					set_event_counter lithuania_conversion_accepted 1
+				end_if
+				
+			end_if
+			
+			terminate_monitor
+			
+		end_if
+		
+	end_monitor
+	
+	monitor_conditions I_EventCounter lithuania_conversion_accepted = 1
+		
+		;Three easy steps for conversion
+		
+		;1 - Convert the people
+		set_religion lithuania catholic
+		change_population_religion lithuania catholic 75 pagan
+		
+		;2 - Destroy the pagan buildings
+		destroy_buildings lithuania temple_dievas true
+		destroy_buildings lithuania temple_dievas_castle true
+		destroy_buildings lithuania temple_perkunas true
+		destroy_buildings lithuania temple_perkunas_castle true
+		destroy_buildings lithuania temple_giltine true
+		destroy_buildings lithuania temple_giltine_castle true
+		
+		;3 - Disband the pagan units
+		retire_characters Lithuania priest
+		destroy_units Lithuania pagan_unit
+		
+		;notify all factions that Lithuania has converted and become Catholic
+		historic_event lithuania_converts event/Lithuania_converts.bik
+		
+		set_event_counter pagan_lithuania 0
+		set_event_counter not_pagan_lithuania 1
+
+		; change lithuanias ai_label ++ fixed this
+		link_faction_ai lithuania catholic
+		
+		terminate_monitor
+	
+	end_monitor
+
+
+	;------------------- HANSEATIC LEAGUE -------------------;
+	
+	;announcement event
+	monitor_event SettlementTurnStart SettlementName Stettin
+	
+		inc_event_counter hanseatic_formation_timer 1
+		
+		if I_EventCounter hanseatic_formation_timer >= 25
+			historic_event hanseatic_formation factions { teutonic_order, denmark, novgorod, poland, hre, norway, } 
+			terminate_monitor
+		end_if
+	
+	end_monitor
+
+	monitor_event GuildUpgraded BuildingName = hanseatic_guild
+		and FactionType teutonic_order
+		
+		if I_EventCounter lithuania_conversion_accepted = 1
+			historic_event hanseatic_built_teutonic factions { lithuania, denmark, novgorod, poland, hre, norway, } 
+		end_if
+		
+		if I_EventCounter lithuania_conversion_accepted = 0
+			historic_event hanseatic_built_teutonic factions { denmark, novgorod, poland, hre, norway, } 
+		end_if
+		
+
+	end_monitor
+	
+	monitor_event GuildUpgraded BuildingName = hanseatic_guild
+		and FactionType lithuania
+
+		historic_event hanseatic_built_teutonic factions { teutonic_order, denmark, novgorod, poland, hre, norway, } 
+
+	end_monitor
+	
+	monitor_event GuildUpgraded BuildingName = hanseatic_guild
+		and FactionType denmark
+		
+		if I_EventCounter lithuania_conversion_accepted = 1
+			historic_event hanseatic_built_teutonic factions { lithuania, teutonic_order, novgorod, poland, hre, norway, } 
+		end_if
+		
+		if I_EventCounter lithuania_conversion_accepted = 0
+			historic_event hanseatic_built_teutonic factions { teutonic_order, novgorod, poland, hre, norway, } 
+		end_if
+
+	end_monitor
+	
+	monitor_event GuildUpgraded BuildingName = hanseatic_guild
+		and FactionType novgorod
+		
+		if I_EventCounter lithuania_conversion_accepted = 1
+			historic_event hanseatic_built_teutonic factions { lithuania, denmark, teutonic_order, poland, hre, norway, } 
+		end_if
+		
+		if I_EventCounter lithuania_conversion_accepted = 0
+			historic_event hanseatic_built_teutonic factions { denmark, teutonic_order, poland, hre, norway, norway, } 
+		end_if
+
+	end_monitor
+	
+	monitor_event GuildUpgraded BuildingName = hanseatic_guild
+		and FactionType poland
+		
+		if I_EventCounter lithuania_conversion_accepted = 1
+			historic_event hanseatic_built_teutonic factions { lithuania, denmark, teutonic_order, novgorod, hre, norway, } 
+		end_if
+		
+		if I_EventCounter lithuania_conversion_accepted = 0
+			historic_event hanseatic_built_teutonic factions { denmark, teutonic_order, novgorod, hre, norway, } 
+		end_if
+
+	end_monitor
+	
+	monitor_event GuildUpgraded BuildingName = hanseatic_guild
+		and FactionType hre
+
+		
+		if I_EventCounter lithuania_conversion_accepted = 1
+			historic_event hanseatic_built_teutonic factions { lithuania, denmark, teutonic_order, novgorod, poland, norway, } 
+		end_if
+		
+		if I_EventCounter lithuania_conversion_accepted = 0
+			historic_event hanseatic_built_teutonic factions { denmark, teutonic_order, novgorod, poland, norway, } 
+		end_if
+		
+		
+end_monitor
+
+	monitor_event GuildUpgraded BuildingName = hanseatic_guild
+		and FactionType norway
+
+		
+		if I_EventCounter lithuania_conversion_accepted = 1
+			historic_event hanseatic_built_teutonic factions { lithuania, denmark, teutonic_order, novgorod, poland, norway, } 
+		end_if
+		
+		if I_EventCounter lithuania_conversion_accepted = 0
+			historic_event hanseatic_built_teutonic factions { denmark, teutonic_order, novgorod, poland, norway, } 
+		end_if
+		
+		
+	end_monitor
+	
+	monitor_event GuildUpgraded BuildingName = hanseatic_guild
+		
+		set_event_counter hanseatic_constructed 1
+		reset_guild_standing hanseatic_guild
+		
+	end_monitor
+	
+	monitor_event BuildingDestroyed BuildingName = hanseatic_guild
+		and FactionType teutonic_order
+
+		if I_EventCounter lithuania_conversion_accepted = 1
+			historic_event hanseatic_destroyed factions { lithuania, denmark, novgorod, poland, hre, norway, }
+		end_if
+		
+		if I_EventCounter lithuania_conversion_accepted = 0
+			historic_event hanseatic_destroyed factions { denmark, novgorod, poland, hre, norway, }
+		end_if
+		
+	end_monitor
+	
+	monitor_event BuildingDestroyed BuildingName = hanseatic_guild
+		and FactionType lithuania
+
+		historic_event hanseatic_destroyed factions { teutonic_order, denmark, novgorod, poland, hre, norway, }
+		
+	end_monitor
+	
+	monitor_event BuildingDestroyed BuildingName = hanseatic_guild
+		and FactionType denmark
+
+		if I_EventCounter lithuania_conversion_accepted = 1
+			historic_event hanseatic_destroyed factions { lithuania, teutonic_order, novgorod, poland, hre, norway, } 
+		end_if
+		
+		if I_EventCounter lithuania_conversion_accepted = 0
+			historic_event hanseatic_destroyed factions { teutonic_order, novgorod, poland, hre, norway, } 
+		end_if
+		
+	end_monitor
+	
+	monitor_event BuildingDestroyed BuildingName = hanseatic_guild
+		and FactionType novgorod
+
+		if I_EventCounter lithuania_conversion_accepted = 1
+			historic_event hanseatic_destroyed factions { lithuania, teutonic_order, denmark, poland, hre, norway, } 
+		end_if
+		
+		if I_EventCounter lithuania_conversion_accepted = 0
+			historic_event hanseatic_destroyed factions { teutonic_order, denmark, poland, hre, norway, } 
+		end_if
+		
+	end_monitor
+	
+	monitor_event BuildingDestroyed BuildingName = hanseatic_guild
+		and FactionType poland
+
+		if I_EventCounter lithuania_conversion_accepted = 1
+			historic_event hanseatic_destroyed factions { lithuania, teutonic_order, denmark, novgorod, hre, norway, } 
+		end_if
+		
+		if I_EventCounter lithuania_conversion_accepted = 0
+			historic_event hanseatic_destroyed factions { teutonic_order, denmark, novgorod, hre, norway, } 
+		end_if
+		
+	end_monitor
+	
+	monitor_event BuildingDestroyed BuildingName = hanseatic_guild
+		and FactionType hre
+
+		if I_EventCounter lithuania_conversion_accepted = 1
+			historic_event hanseatic_destroyed factions { lithuania, teutonic_order, denmark, novgorod, poland, norway, } 
+		end_if
+		
+		if I_EventCounter lithuania_conversion_accepted = 0
+			historic_event hanseatic_destroyed factions { teutonic_order, denmark, novgorod, poland, norway, } 
+		end_if
+		
+end_monitor
+
+	
+	monitor_event BuildingDestroyed BuildingName = hanseatic_guild
+		and FactionType norway
+
+		if I_EventCounter lithuania_conversion_accepted = 1
+			historic_event hanseatic_destroyed factions { lithuania, teutonic_order, denmark, novgorod, poland, norway, } 
+		end_if
+		
+		if I_EventCounter lithuania_conversion_accepted = 0
+			historic_event hanseatic_destroyed factions { teutonic_order, denmark, novgorod, poland, norway, } 
+		end_if
+		
+	end_monitor
+
+	monitor_event BuildingDestroyed BuildingName = hanseatic_guild
+
+		set_event_counter hanseatic_constructed 0
+		reset_guild_standing hanseatic_guild
+
+	end_monitor
+		
+        declare_counter Opened_Faction_Overview_Scroll
+		declare_counter Opened_Settlement_Scroll
+		declare_counter mongols_sarkel
+		declare_counter mongols_yerevan
+		declare_counter mongols_baghdad
+		declare_counter timurids_sarkel
+		declare_counter timurids_yerevan
+		declare_counter timurids_baghdad
+
+        ; ---------------------
+        ; counters
+        ; ---------------------
+        ; start up
+
+        freeze_faction_ai aztecs
+
+        ;----------------------
+        ; monitors
+
+        ;-- Mongols invasions --
+	monitor_event EventCounter EventCounterType mongols_invasion_warn
+		and EventCounter > 0
+		; ADD SCOUTING INVASION
+		add_events
+			event	counter	mongols_invasion
+        	date	4 8
+       end_add_events
+        if I_EventCounter mongols_invasion_warn == 2
+			terminate_monitor
+		end_if
+	end_monitor
+
+	monitor_event EventCounter EventCounterType mongols_invasion
+		and EventCounter > 0
+		if I_EventCounter mongols_invasion == 1
+			add_events
+		;;; SCOUTING INVASION
+				event	emergent_faction	mongols
+				date	0
+; 				region 	Tbilisi_Province
+				region 	Yerevan_Province
+				region	Volga-Bulgar_Province
+				region	Sarkel_Province
+				region 	Baghdad_Province
+				movie	event/mongols_invade.bik
+				;ADD MONGOL INVASION 1
+				event	counter	mongols_invasion
+	        	date	2
+			end_add_events
+		end_if
+        if I_EventCounter mongols_invasion == 2
+ 
+			;Sarkel
+			if I_CharacterTypeNearTile mongols named_character, 30 258, 134
+				set_counter mongols_sarkel 1
+			end_if
+			;Tbilisi / Yerevan
+			if I_CharacterTypeNearTile mongols named_character, 20 278, 101
+				set_counter mongols_yerevan 1
+			end_if
+			;Baghdad
+			if I_CharacterTypeNearTile mongols named_character, 30 291, 70
+				set_counter mongols_baghdad 1
+			end_if
+
+	;;; MONGOL INVASION 1 SCRIPT
+		spawn_army 
+			faction mongols
+			character	Jebe, named character, age 30, x 292, y 166, family	;command 8, dread 9, loyalty 7, piety 1
+			traits EasternWarlord 3 , GoodCommander 2 , Bloodthirsty 2 , BattleDread 4 , StrategyDread 2 , PublicFaith 1 , Loyal 2 , ContentGeneral 3	;command 8, dread 9, loyalty 7, piety 1
+			unit		Mongol Bodyguard		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+		end
+		spawn_army 
+			faction mongols
+			character	Aradai, named character, age 22, x 290, y 168, family	;command 6, dread 7, loyalty 7, piety 1
+			traits EasternWarlord 2 , Anger 3 , BattleDread 2 , StrategyDread 2 , PublicFaith 1 , Loyal 2 , ContentGeneral 3	;command 6, dread 7, loyalty 7, piety 1
+			unit		Mongol Bodyguard		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Light Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Light Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Horse Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Horse Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Horse Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Horse Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Horse Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Horse Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Horse Archers	exp 6 armour 0 weapon_lvl 0
+		end
+		spawn_army 
+			faction mongols
+			character	Bayan, named character, age 21, x 292, y 162, family	;command 6, dread 7, loyalty 7, piety 1
+			traits EasternWarlord 2 , Anger 3 , BattleDread 2 , StrategyDread 2 , PublicFaith 1, Loyal 2, ContentGeneral 3	;command 6, dread 7, loyalty 7, piety 1
+			unit		Mongol Bodyguard		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Light Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Light Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Horse Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Horse Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Horse Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Horse Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Horse Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Horse Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Horse Archers	exp 6 armour 0 weapon_lvl 0
+		end
+		
+		;;; move them to location of first invasion
+		if I_CompareCounter mongols_sarkel = 1
+			reposition_character Jebe, 280, 136
+			reposition_character Aradai, 277, 133
+			reposition_character Bayan, 278, 131
+		end_if
+		if I_CompareCounter mongols_yerevan = 1
+			reposition_character Jebe, 291, 109
+			reposition_character Aradai, 289, 108
+			reposition_character Bayan, 291, 107
+		end_if
+		if I_CompareCounter mongols_baghdad = 1
+			reposition_character Jebe, 292, 58
+			reposition_character Aradai, 290, 60
+			reposition_character Bayan, 293, 63
+		end_if
+	
+			;ADD MONGOL INVASION 2
+			add_events
+				event	counter	mongols_invasion
+	        	date	20 40
+            end_add_events
+		end_if
+		
+        if I_EventCounter mongols_invasion == 3
+	;;; MONGOL INVASION 2 SCRIPT
+		spawn_army 
+			faction mongols
+			character	Batu, named character, age 26, x 292, y 166, family	;command 8, dread 9, loyalty 7, piety 1
+			traits EasternWarlord 3 , GoodCommander 2 , Genocide 2 , BattleDread 2 , StrategyDread 1 , PublicFaith 1, Loyal 2, ContentGeneral 3	;command 8, dread 9, loyalty 7, piety 1
+			unit		Mongol Bodyguard		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+		end
+		spawn_army 
+			faction mongols
+			character	Subutai, named character, age 25, x 290, y 168, family	;command 9, dread 9, loyalty 7, piety 1
+			traits EasternWarlord 2 , GoodCommander 3 , Anger 3 , BattleDread 3 , StrategyDread 3 , PublicFaith 1, Loyal 2, ContentGeneral 3	;command 9, dread 9, loyalty 7, piety 1
+			unit		Mongol Bodyguard		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+		end
+		spawn_army 
+			faction mongols
+			character	Berkei, named character, age 24, x 292, y 162, family	;command 7, dread 7, loyalty 7, piety 6
+			traits EasternWarlord 3 , Anger 2 , BattleDread 2 , StrategyDread 2 , PublicFaith 4, TouchedByTheGods 1 , Loyal 2, ContentGeneral 3	;command 7, dread 7, loyalty 7, piety 6
+			unit		Mongol Bodyguard		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Light Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Light Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Horse Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Horse Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Horse Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Horse Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Horse Archers	exp 6 armour 0 weapon_lvl 0
+			unit		AS Rocket Launcher			exp 6 armour 0 weapon_lvl 0
+			unit		AS Rocket Launcher			exp 6 armour 0 weapon_lvl 0
+			unit		AS Trebuchet				exp 6 armour 0 weapon_lvl 0
+			unit		AS Trebuchet				exp 6 armour 0 weapon_lvl 0
+		end
+		spawn_army 
+			faction mongols
+			character	Orda, named character, age 23, x 288, y 168, family	;command 7, dread 7, loyalty 7, piety 1
+			traits EasternWarlord 3 , StrategicSkill 1 , BattleDread 2 , StrategyDread 3 , PublicFaith 1, Loyal 2, ContentGeneral 3	;command 7, dread 7, loyalty 7, piety 1
+			unit		Mongol Bodyguard		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Light Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Light Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Horse Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Horse Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Horse Archers	exp 6 armour 0 weapon_lvl 0
+			unit		AS Rocket Launcher			exp 6 armour 0 weapon_lvl 0
+			unit		AS Rocket Launcher			exp 6 armour 0 weapon_lvl 0
+			unit		AS Trebuchet				exp 6 armour 0 weapon_lvl 0
+			unit		AS Trebuchet				exp 6 armour 0 weapon_lvl 0
+		end
+		
+		if I_CompareCounter mongols_sarkel = 1
+			reposition_character Batu, 280, 136
+			reposition_character Subutai, 277, 133
+			reposition_character Berkei, 278, 131
+			reposition_character Orda, 277, 136
+		end_if
+		if I_CompareCounter mongols_yerevan = 1
+			reposition_character Batu, 291, 109
+			reposition_character Subutai, 289, 108
+			reposition_character Berkei, 291, 107
+			reposition_character Orda, 288, 106
+		end_if
+		if I_CompareCounter mongols_baghdad = 1
+			reposition_character Batu, 292, 58
+			reposition_character Subutai, 290, 60
+			reposition_character Berkei, 293, 63
+			reposition_character Orda, 290, 65
+		end_if
+
+			;ADD MONGOL INVASION 3
+			add_events
+				event	counter	mongols_invasion
+	        	date	30 50
+            end_add_events
+		end_if
+
+        if I_EventCounter mongols_invasion == 4
+	;;; MONGOL INVASION 3 SCRIPT
+		spawn_army 
+			faction mongols
+			character	Hulegu, named character, age 25, x 292, y 166, family	;command 8, dread 9, loyalty 7, piety 0
+			traits EasternWarlord 3 , Genocide 2 , NaturalMilitarySkill 2 , BattleDread 3 , StrategyDread 2 , Loyal 2, ContentGeneral 3	;command 8, dread 9, loyalty 7, piety 0
+			unit		Mongol Bodyguard		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+		end
+		spawn_army 
+			faction mongols
+			character	Kitbuqa, named character, age 24, x 290, y 168, family	;command 8, dread 9, loyalty 7, piety 0
+			traits EasternWarlord 3 , Anger 3 , BattleDread 3 , StrategyDread 2 , Loyal 2, ContentGeneral 3	;command 8, dread 9, loyalty 7, piety 0
+			unit		Mongol Bodyguard		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+		end
+		spawn_army 
+			faction mongols
+			character	Abaqha, named character, age 23, x 292, y 162, family	;command 7, dread 7, loyalty 7, piety 0
+			traits EasternWarlord 2 , Bloodthirsty 2 , GoodCommander 2 , BattleDread 2 , StrategyDread 2 , PublicFaith 1, Loyal 2, ContentGeneral 3	;command 7, dread 7, loyalty 7, piety 1
+			unit		Mongol Bodyguard		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Light Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Light Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Horse Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Horse Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Horse Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Horse Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Horse Archers	exp 6 armour 0 weapon_lvl 0
+			unit		AS Rocket Launcher		exp 6 armour 0 weapon_lvl 0
+			unit		AS Rocket Launcher		exp 6 armour 0 weapon_lvl 0
+			unit		AS Trebuchet			exp 6 armour 0 weapon_lvl 0
+			unit		AS Trebuchet			exp 6 armour 0 weapon_lvl 0
+		end
+		spawn_army 
+			faction mongols
+			character	Kuo_Kan, named character, age 22, x 288, y 168, family	;command 7, dread 7, loyalty 7, piety 0
+			traits EasternWarlord 2 , Bloodthirsty 2 , GoodCommander 2 , BattleDread 2 , StrategyDread 2 , PublicFaith 1, Loyal 2, ContentGeneral 3	;command 7, dread 7, loyalty 7, piety 1
+			unit		Mongol Bodyguard		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Infantry			exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Foot Archers		exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Light Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Light Lancers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Horse Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Horse Archers	exp 6 armour 0 weapon_lvl 0
+			unit		Mongol Horse Archers	exp 6 armour 0 weapon_lvl 0
+			unit		AS Rocket Launcher		exp 6 armour 0 weapon_lvl 0
+			unit		AS Rocket Launcher		exp 6 armour 0 weapon_lvl 0
+			unit		AS Trebuchet			exp 6 armour 0 weapon_lvl 0
+			unit		AS Trebuchet			exp 6 armour 0 weapon_lvl 0
+		end
+		
+		if I_CompareCounter mongols_sarkel = 1
+			reposition_character Hulegu, 280, 136
+			reposition_character Kitbuqa, 277, 133
+			reposition_character Abaqha, 278, 131
+			reposition_character Kuo_Kan, 277, 136
+		end_if
+		if I_CompareCounter mongols_yerevan = 1
+			reposition_character Hulegu, 291, 109
+			reposition_character Kitbuqa, 289, 108
+			reposition_character Abaqha, 291, 107
+			reposition_character Kuo_Kan, 288, 106
+		end_if
+		if I_CompareCounter mongols_baghdad = 1
+			reposition_character Hulegu, 292, 58
+			reposition_character Kitbuqa, 290, 60
+			reposition_character Abaqha, 293, 63
+			reposition_character Kuo_Kan, 290, 65
+		end_if
+
+		   terminate_monitor
+		end_if
+	end_monitor
+		
+        ;-- Timurids invasion --
+	monitor_event EventCounter EventCounterType timurids_invasion_warn
+		and EventCounter > 0
+		; ADD SCOUTING INVASION
+		add_events
+			event	counter	timurids_invasion
+			date	2 4
+		end_add_events
+		if I_EventCounter timurids_invasion_warn == 2
+			terminate_monitor
+		end_if
+	end_monitor
+
+	monitor_event EventCounter EventCounterType timurids_invasion
+		and EventCounter > 0
+		if I_EventCounter timurids_invasion == 1
+		;;; SCOUTING INVASION
+			add_events
+				event	emergent_faction	timurids
+				date	0
+; 				region 	Tbilisi_Province
+				region 	Yerevan_Province
+				region	Volga-Bulgar_Province
+				region	Sarkel_Province
+				region 	Baghdad_Province
+				movie	event/timurids_invade.bik
+				; ADD TIMURID INVASION 1
+				event	counter	timurids_invasion
+				date	2
+			end_add_events
+		end_if
+		if I_EventCounter timurids_invasion == 2
+		
+			;Sarkel
+			if I_CharacterTypeNearTile timurids named_character, 30 258, 134
+				set_counter timurids_sarkel 1
+			end_if
+			;Tbilisi / Yerevan
+			if I_CharacterTypeNearTile timurids named_character, 20 278, 101
+				set_counter timurids_yerevan 1
+			end_if
+			;Baghdad
+			if I_CharacterTypeNearTile timurids named_character, 30 291, 70
+				set_counter timurids_baghdad 1
+			end_if
+
+		;;; TIMURID INVASION 1 SCRIPT
+			spawn_army 
+				faction timurids
+				character	Timur, named character, age 30, x 292, y 166, family	;Command 9 Dread 9 Loyalty 6 Piety 4
+				traits EasternWarlord 3 , GoodCommander 3 , Bloodthirsty 2 , BattleDread 3 , StrategyDread 2 , PublicFaith 4 , Loyal 1 , ContentGeneral 3	;command 9, dread 9, loyalty 6, piety 4
+				unit		Mongol Bodyguard		exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+				unit		Sabadar Militia			exp 6 armour 0 weapon_lvl 0
+				unit		Sabadar Militia			exp 6 armour 0 weapon_lvl 0
+				unit		Sabadar Militia			exp 6 armour 0 weapon_lvl 0
+				unit		Sabadar Militia			exp 6 armour 0 weapon_lvl 0
+				unit		ME Halberd Militia	exp 6 armour 0 weapon_lvl 0
+				unit		ME Halberd Militia	exp 6 armour 0 weapon_lvl 0
+				unit		ME Halberd Militia	exp 6 armour 0 weapon_lvl 0
+				unit		Elephants				exp 6 armour 0 weapon_lvl 0
+				unit		Elephants				exp 6 armour 0 weapon_lvl 0
+				unit		Elephant Artillery		exp 6 armour 0 weapon_lvl 0
+				unit		Elephant Artillery		exp 6 armour 0 weapon_lvl 0
+			end
+			spawn_army 
+				faction timurids
+				character	Husayn, named character, age 24, x 290, y 168, family	;Command 7 Dread 7 Loyalty 6 Piety 4
+	 			traits EasternWarlord 2 , GoodCommander 1 , Anger 3 , BattleDread 2 , StrategyDread 3 , PublicFaith 4, Loyal 1, ContentGeneral 3	;command 7, dread 7, loyalty 6, piety 4
+				unit		Mongol Bodyguard		exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+				unit		Sabadar Militia			exp 6 armour 0 weapon_lvl 0
+				unit		Sabadar Militia			exp 6 armour 0 weapon_lvl 0
+				unit		Sabadar Militia			exp 6 armour 0 weapon_lvl 0
+				unit		Sabadar Militia			exp 6 armour 0 weapon_lvl 0
+				unit		ME Halberd Militia	exp 6 armour 0 weapon_lvl 0
+				unit		ME Halberd Militia	exp 6 armour 0 weapon_lvl 0
+				unit		ME Halberd Militia	exp 6 armour 0 weapon_lvl 0
+				unit		Elephants				exp 6 armour 0 weapon_lvl 0
+				unit		Elephants				exp 6 armour 0 weapon_lvl 0
+				unit		Elephant Artillery		exp 6 armour 0 weapon_lvl 0
+				unit		Elephant Artillery		exp 6 armour 0 weapon_lvl 0
+			end
+			spawn_army 
+				faction timurids
+				character	Umar_Shaykh, named character, age 23, x 292, y 162, family	;Command 6 Dread 7 Loyalty 6 Piety 4
+	 			traits EasternWarlord 2 , Anger 3 , BattleDread 3 , StrategyDread 2 , PublicFaith 4, Loyal 1, ContentGeneral 3	;command 6, dread 7, loyalty 6, piety 4
+				unit		Mongol Bodyguard		exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+				unit		Sabadar Militia			exp 6 armour 0 weapon_lvl 0
+				unit		Sabadar Militia			exp 6 armour 0 weapon_lvl 0
+				unit		Sabadar Militia			exp 6 armour 0 weapon_lvl 0
+				unit		ME Halberd Militia	exp 6 armour 0 weapon_lvl 0
+				unit		ME Halberd Militia	exp 6 armour 0 weapon_lvl 0
+				unit		ME Halberd Militia	exp 6 armour 0 weapon_lvl 0
+				unit		Turkomans				exp 6 armour 0 weapon_lvl 0
+				unit		Turkomans				exp 6 armour 0 weapon_lvl 0
+				unit		Turkomans				exp 6 armour 0 weapon_lvl 0
+				unit		Turkomans				exp 6 armour 0 weapon_lvl 0
+				unit		Naffatun				exp 6 armour 0 weapon_lvl 0
+				unit		AS Grand Bombard		exp 6 armour 0 weapon_lvl 0
+				unit		AS Grand Bombard		exp 6 armour 0 weapon_lvl 0
+			end
+			spawn_army 
+				faction timurids
+				character	Miran, named character, age 22, x 288, y 168, family	;Command 6 Dread 7 Loyalty 6 Piety 4
+	 			traits EasternWarlord 2 , Bloodthirsty 2 , GoodCommander 1 , BattleDread 2 , StrategyDread 3 , PublicFaith 4, Loyal 1, ContentGeneral 3	;command 6, dread 7, loyalty 6, piety 4
+				unit		Mongol Bodyguard		exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+				unit		Sabadar Militia			exp 6 armour 0 weapon_lvl 0
+				unit		Sabadar Militia			exp 6 armour 0 weapon_lvl 0
+				unit		Sabadar Militia			exp 6 armour 0 weapon_lvl 0
+				unit		ME Halberd Militia	exp 6 armour 0 weapon_lvl 0
+				unit		ME Halberd Militia	exp 6 armour 0 weapon_lvl 0
+				unit		ME Halberd Militia	exp 6 armour 0 weapon_lvl 0
+				unit		Turkomans				exp 6 armour 0 weapon_lvl 0
+				unit		Turkomans				exp 6 armour 0 weapon_lvl 0
+				unit		Turkomans				exp 6 armour 0 weapon_lvl 0
+				unit		Turkomans				exp 6 armour 0 weapon_lvl 0
+				unit		Naffatun				exp 6 armour 0 weapon_lvl 0
+				unit		AS Rocket Launcher		exp 6 armour 0 weapon_lvl 0
+				unit		AS Rocket Launcher		exp 6 armour 0 weapon_lvl 0
+			end
+		
+			;;; move them to location of first invasion
+			if I_CompareCounter timurids_sarkel = 1
+				reposition_character Timur, 280, 136
+				reposition_character Husayn, 277, 133
+				reposition_character Umar_Shaykh, 278, 131
+				reposition_character Miran, 277, 136
+			end_if
+			if I_CompareCounter timurids_yerevan = 1
+				reposition_character Timur, 291, 109
+				reposition_character Husayn, 289, 108
+				reposition_character Umar_Shaykh, 291, 107
+				reposition_character Miran, 288, 106
+			end_if
+			if I_CompareCounter timurids_baghdad = 1
+				reposition_character Timur, 292, 58
+				reposition_character Husayn, 290, 60
+				reposition_character Umar_Shaykh, 293, 63
+				reposition_character Miran, 290, 65
+			end_if
+
+			; ADD TIMURID INVASION 2
+			add_events
+				event	counter	timurids_invasion
+ 				date	12 24
+			end_add_events
+		end_if
+		if I_EventCounter timurids_invasion == 3
+		;;; TIMURID INVASION 2 SCRIPT
+			spawn_army 
+				faction timurids
+				character	Shahrukh, named character, age 22, x 292, y 166, family	;Command 7 Dread 7 Loyalty 6 Piety 4
+	 			traits EasternWarlord 2 , GoodCommander 1 , Anger 3 , BattleDread 2 , StrategyDread 3 , PublicFaith 4, Loyal 1, ContentGeneral 3	;command 7, dread 7, loyalty 6, piety 4
+				unit		Mongol Bodyguard		exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+				unit		Sabadar Militia			exp 6 armour 0 weapon_lvl 0
+				unit		Sabadar Militia			exp 6 armour 0 weapon_lvl 0
+				unit		Sabadar Militia			exp 6 armour 0 weapon_lvl 0
+				unit		Sabadar Militia			exp 6 armour 0 weapon_lvl 0
+				unit		ME Halberd Militia	exp 6 armour 0 weapon_lvl 0
+				unit		ME Halberd Militia	exp 6 armour 0 weapon_lvl 0
+				unit		ME Halberd Militia	exp 6 armour 0 weapon_lvl 0
+				unit		Elephants				exp 6 armour 0 weapon_lvl 0
+				unit		Elephants				exp 6 armour 0 weapon_lvl 0
+				unit		Elephant Artillery		exp 6 armour 0 weapon_lvl 0
+				unit		Elephant Artillery		exp 6 armour 0 weapon_lvl 0
+			end
+			spawn_army 
+				faction timurids
+				character	Pir_Muhammed, named character, age 21, x 290, y 168, family	;Command 7 Dread 7 Loyalty 6 Piety 4
+	 			traits EasternWarlord 2 , GoodCommander 1 , Anger 3 , BattleDread 2 , StrategyDread 3 , PublicFaith 4, Loyal 1, ContentGeneral 3	;command 7, dread 7, loyalty 6, piety 4
+				unit		Mongol Bodyguard		exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+				unit		Sabadar Militia			exp 6 armour 0 weapon_lvl 0
+				unit		Sabadar Militia			exp 6 armour 0 weapon_lvl 0
+				unit		Sabadar Militia			exp 6 armour 0 weapon_lvl 0
+				unit		Sabadar Militia			exp 6 armour 0 weapon_lvl 0
+				unit		ME Halberd Militia	exp 6 armour 0 weapon_lvl 0
+				unit		ME Halberd Militia	exp 6 armour 0 weapon_lvl 0
+				unit		ME Halberd Militia	exp 6 armour 0 weapon_lvl 0
+				unit		Elephants				exp 6 armour 0 weapon_lvl 0
+				unit		Elephants				exp 6 armour 0 weapon_lvl 0
+				unit		Elephant Artillery		exp 6 armour 0 weapon_lvl 0
+				unit		Elephant Artillery		exp 6 armour 0 weapon_lvl 0
+			end
+			spawn_army 
+				faction timurids
+				character	Nayaga, named character, age 20, x 292, y 162, family	;Command 6 Dread 7 Loyalty 6 Piety 4
+	 			traits EasternWarlord 2 , Bloodthirsty 2 , GoodCommander 1 , BattleDread 3 , StrategyDread 2 , PublicFaith 4, Loyal 1, ContentGeneral 3	;command 6, dread 7, loyalty 6, piety 4
+				unit		Mongol Bodyguard		exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+				unit		Sabadar Militia			exp 6 armour 0 weapon_lvl 0
+				unit		Sabadar Militia			exp 6 armour 0 weapon_lvl 0
+				unit		Sabadar Militia			exp 6 armour 0 weapon_lvl 0
+				unit		ME Halberd Militia	exp 6 armour 0 weapon_lvl 0
+				unit		ME Halberd Militia	exp 6 armour 0 weapon_lvl 0
+				unit		ME Halberd Militia	exp 6 armour 0 weapon_lvl 0
+				unit		Turkomans				exp 6 armour 0 weapon_lvl 0
+				unit		Turkomans				exp 6 armour 0 weapon_lvl 0
+				unit		Turkomans				exp 6 armour 0 weapon_lvl 0
+				unit		Turkomans				exp 6 armour 0 weapon_lvl 0
+				unit		Naffatun				exp 6 armour 0 weapon_lvl 0
+				unit		AS Grand Bombard		exp 6 armour 0 weapon_lvl 0
+				unit		AS Grand Bombard		exp 6 armour 0 weapon_lvl 0
+			end
+			spawn_army 
+				faction timurids
+				character	Dayir, named character, age 19, x 288, y 168, family	;Command 6 Dread 7 Loyalty 6 Piety 4
+	 			traits EasternWarlord 2 , Bloodthirsty 2 , GoodCommander 1 , BattleDread 2 , StrategyDread 3 , PublicFaith 4, Loyal 1, ContentGeneral 3	;command 6, dread 7, loyalty 6, piety 4
+				unit		Mongol Bodyguard		exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Lancers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+				unit		Mongol Heavy Archers	exp 6 armour 0 weapon_lvl 0
+				unit		Sabadar Militia			exp 6 armour 0 weapon_lvl 0
+				unit		Sabadar Militia			exp 6 armour 0 weapon_lvl 0
+				unit		Sabadar Militia			exp 6 armour 0 weapon_lvl 0
+				unit		ME Halberd Militia	exp 6 armour 0 weapon_lvl 0
+				unit		ME Halberd Militia	exp 6 armour 0 weapon_lvl 0
+				unit		ME Halberd Militia	exp 6 armour 0 weapon_lvl 0
+				unit		Turkomans				exp 6 armour 0 weapon_lvl 0
+				unit		Turkomans				exp 6 armour 0 weapon_lvl 0
+				unit		Turkomans				exp 6 armour 0 weapon_lvl 0
+				unit		Turkomans				exp 6 armour 0 weapon_lvl 0
+				unit		Naffatun				exp 6 armour 0 weapon_lvl 0
+				unit		AS Rocket Launcher		exp 6 armour 0 weapon_lvl 0
+				unit		AS Rocket Launcher		exp 6 armour 0 weapon_lvl 0
+			end
+		
+			;;; move them to location of first invasion
+			if I_CompareCounter timurids_sarkel = 1
+				reposition_character Shahrukh, 280, 136
+				reposition_character Pir_Muhammed, 277, 133
+				reposition_character Nayaga, 278, 131
+				reposition_character Dayir, 277, 136
+			end_if
+			if I_CompareCounter timurids_yerevan = 1
+				reposition_character Shahrukh, 291, 109
+				reposition_character Pir_Muhammed, 289, 108
+				reposition_character Nayaga, 291, 107
+				reposition_character Dayir, 288, 106
+			end_if
+			if I_CompareCounter timurids_baghdad = 1
+				reposition_character Shahrukh, 292, 58
+				reposition_character Pir_Muhammed, 290, 60
+				reposition_character Nayaga, 293, 63
+				reposition_character Dayir, 290, 65
+			end_if
+	
+			terminate_monitor
+		end_if
+	end_monitor
+
+
+        ;-- World is round --
+	monitor_event EventCounter EventCounterType world_is_round
+	              and EventCounter > 0
+	              
+                ; unhide America
+                restrict_strat_radar false
+             	terminate_monitor
+	end_monitor
+
+
+        ;-- America discovered --
+        monitor_event TileSeen not FactionType aztecs
+                               and not FactionType slave
+                               and IsPositionInRect 0 48 40 141
+                historic_event america_discovered event/america_discovered.bik
+                terminate_monitor
+        end_monitor
+
+
+        ;-- Aztecs contacted --
+        monitor_event ObjSeen  TargetFactionType aztecs
+                               and not FactionType slave
+                unfreeze_faction_ai aztecs
+                add_events
+					event	counter	disable_no_brigands
+        			date	0
+					event	counter	disable_no_pirates
+        			date	0
+       			end_add_events
+                historic_event aztecs_contacted event/aztecs_contacted.bik
+                terminate_monitor
+        end_monitor
+
+        ;-- player built first huge cathedral --
+	monitor_event EventCounter EventCounterType building_completed_player_huge_cathedral
+	              and EventCounter = 1
+                historic_event player_first_huge_cathedral event/huge_cathedral_built.bik
+              	terminate_monitor
+	end_monitor
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;	STARTING SCRIPT FOR NEW CAMPAIGN	;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+	;faction summary scroll opened or closed
+	monitor_event ScrollOpened ScrollOpened faction_summary_scroll
+		set_counter Opened_Faction_Overview_Scroll 1
+	end_monitor
+
+	monitor_event ScrollClosed ScrollClosed faction_summary_scroll
+		set_counter Opened_Faction_Overview_Scroll 0
+	end_monitor
+	
+	;settlement scroll opened or closed
+	monitor_event ScrollOpened ScrollOpened own_settlement_info_scroll
+		set_counter Opened_Settlement_Scroll 1
+	end_monitor
+
+	monitor_event ScrollClosed ScrollClosed own_settlement_info_scroll
+		set_counter Opened_Settlement_Scroll 0
+	end_monitor
+
+	; open the missions scroll
+; 	monitor_conditions I_TurnNumber = 0
+
+; ; 		select_ui_element 		mission_select
+; 		select_ui_element 		faction_button
+; 		simulate_mouse_click 	lclick_up
+; 	
+; 		terminate_monitor
+; 	end_monitor
+
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	; -- England --
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	
+	;their first campaign
+	monitor_conditions I_TurnNumber = 0
+		and I_LocalFaction england
+		and I_CampaignNumTimePlay = 1
+		and I_AdvisorVerbosityLevel > 0
+				
+		disable_save
+		suspend_unscripted_advice true
+		inhibit_camera_input true
+				
+		campaign_wait 0.1
+		
+		snap_strat_camera 109, 155			;London 109, 147
+		zoom_strat_camera 0.1
+		
+		advance_advice_thread England_Initial_1_Advice_Thread		;English Campaign
+
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 2
+		end_if
+
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 2
+		end_if
+			
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 2	
+			settlement_flash_start London
+		end_if
+	
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		campaign_wait 1
+		settlement_flash_stop London
+		
+		advance_advice_thread Campaign_Initial_2_Advice_Thread		;Campaign Goals
+		
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		campaign_wait 1
+
+		select_ui_element 		faction_button
+		simulate_mouse_click 	lclick_up
+				
+		advance_advice_thread Campaign_Initial_3_Advice_Thread		;Achieving Victory
+		
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		campaign_wait 1
+
+		if I_CompareCounter Opened_Faction_Overview_Scroll = 1
+		
+			advance_advice_thread Campaign_Initial_4_Advice_Thread		;Expansion and Conquest
+			
+			while I_CompareCounter Opened_Faction_Overview_Scroll = 1
+			end_while
+			
+		end_if
+
+		advance_advice_thread Campaign_Initial_Goals_Button_Advice_Thread
+		
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+	
+		ui_flash_start faction_button
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+	
+		ui_flash_stop
+
+		campaign_wait 1
+
+		;To expand the kingdom of England, you should first look to conquer the British Isles. 
+		;You must also contend with the Scots to the north and the French to the south. 
+		;The nearby rebel town of York will make an ideal first target.
+		advance_advice_thread England_Initial_5_Advice_Thread		;Where to Start
+
+		campaign_wait 1
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			zoom_strat_camera 1.0
+			move_strat_camera 95, 150
+			settlement_flash_start Edinburgh
+			settlement_flash_start York
+			settlement_flash_start Caernarvon
+			settlement_flash_start Dublin
+			settlement_flash_start Inverness
+			campaign_wait 2
+		end_if
+
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 2
+		end_if
+			
+		settlement_flash_stop York
+		settlement_flash_stop Caernarvon
+		settlement_flash_stop Dublin
+		settlement_flash_stop Inverness
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 95, 160
+			campaign_wait 1
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Paris
+			move_strat_camera 98, 135
+			campaign_wait 1
+		end_if
+
+		settlement_flash_stop Edinburgh
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;zoom to York
+			settlement_flash_start York
+			move_strat_camera 106, 165		;York 106, 164
+			zoom_strat_camera 0.5
+		end_if
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		settlement_flash_stop Paris
+		campaign_wait 1
+
+		settlement_flash_stop York
+		
+		advance_advice_thread Campaign_Initial_6_Advice_Thread		;Where to Start
+
+		move_strat_camera 100, 142			;London 109, 147
+		zoom_strat_camera 0.5
+
+		settlement_flash_start Caen
+		settlement_flash_start London
+		settlement_flash_start Nottingham
+				
+		suspend_unscripted_advice false
+		inhibit_camera_input false
+		enable_save
+		
+		while I_CompareCounter Opened_Settlement_Scroll = 0
+		end_while
+
+		settlement_flash_stop Caen
+		settlement_flash_stop London
+		settlement_flash_stop Nottingham
+						
+		terminate_monitor
+	end_monitor
+
+	;not their first campaign
+	monitor_conditions I_TurnNumber = 0
+		and I_LocalFaction england
+		and I_CampaignNumTimePlay > 1
+		and I_CampaignNumTimePlay < 9999
+		and I_AdvisorVerbosityLevel > 0
+ 		and I_FirstTimePlay england
+		
+		suspend_unscripted_advice true
+		hide_ui
+		disable_movie_view						;disables the black restriction bars
+		inhibit_camera_input true
+		disable_save
+		
+		campaign_wait 0.1
+		snap_strat_camera 100, 143			;London 109, 147
+
+		while I_CompareCounter Opened_Faction_Overview_Scroll = 1
+		end_while
+
+		;greeting
+		advance_advice_thread Campaign_Greeting_England_Advice_Thread
+
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		;To expand the kingdom of England, you should first look to conquer the British Isles. 
+		;You must also contend with the Scots to the north and the French to the south. 
+		;The nearby rebel town of York will make an ideal first target.
+		advance_advice_thread England_Initial_5_Advice_Thread		;Where to Start
+
+		campaign_wait 1
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			zoom_strat_camera 1.0
+			move_strat_camera 95, 150
+			settlement_flash_start Edinburgh
+			settlement_flash_start York
+			settlement_flash_start Caernarvon
+			settlement_flash_start Dublin
+			settlement_flash_start Inverness
+			campaign_wait 2
+		end_if
+
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 2
+		end_if
+			
+		settlement_flash_stop York
+		settlement_flash_stop Caernarvon
+		settlement_flash_stop Dublin
+		settlement_flash_stop Inverness
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 95, 160
+			campaign_wait 1
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Paris
+			move_strat_camera 98, 135
+			campaign_wait 1
+		end_if
+
+		settlement_flash_stop Edinburgh
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;zoom to York
+			settlement_flash_start York
+			move_strat_camera 106, 165		;York 106, 164
+			zoom_strat_camera 0.5
+		end_if
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		settlement_flash_stop Paris
+		campaign_wait 1
+
+		settlement_flash_stop York
+		move_strat_camera 100, 142			;London 109, 147
+		zoom_strat_camera 0.5
+		campaign_wait 1
+		
+		suspend_unscripted_advice false
+		inhibit_camera_input false
+		show_ui
+		enable_save
+		
+		terminate_monitor
+	end_monitor
+
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	; -- France --
+	;;;;;;;;;;;;;;;;;;;;;;;;
+
+	;first campaign
+	monitor_conditions I_TurnNumber = 0
+		and I_LocalFaction france
+		and I_CampaignNumTimePlay = 1
+		and I_AdvisorVerbosityLevel > 0
+		
+		suspend_unscripted_advice true
+		inhibit_camera_input true
+		disable_save
+
+		campaign_wait 0.1
+		
+		snap_strat_camera 113, 139			;Paris	113, 131
+		zoom_strat_camera 0.1
+		
+		advance_advice_thread France_Initial_1_Advice_Thread		;French Campaign
+		
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+	
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 2
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 2
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 1
+			settlement_flash_start Paris
+		end_if
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		campaign_wait 1
+		
+		settlement_flash_stop Paris
+				
+		advance_advice_thread Campaign_Initial_2_Advice_Thread		;Campaign Goals
+		
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		campaign_wait 1
+		
+		select_ui_element 		faction_button
+		simulate_mouse_click 	lclick_up
+
+		advance_advice_thread Campaign_Initial_3_Advice_Thread		;Achieving Victory
+		
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		campaign_wait 1
+
+		if I_CompareCounter Opened_Faction_Overview_Scroll = 1
+		
+			advance_advice_thread Campaign_Initial_4_Advice_Thread		;Expansion and Conquest
+			
+			while I_CompareCounter Opened_Faction_Overview_Scroll = 1
+			end_while
+			
+		end_if
+
+		advance_advice_thread Campaign_Initial_Goals_Button_Advice_Thread
+		
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+	
+		ui_flash_start faction_button
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+	
+		ui_flash_stop
+
+		campaign_wait 1
+		
+		;To strengthen the kingdom of France, you should first unite France by capturing the nearby rebel settlements. 
+		;You will then need to contend with England to the north, the Holy Roman Empire to the east and Spain to the south. 
+		;The nearby Rebel town of Dijon will make an ideal first target.		
+		advance_advice_thread France_Initial_5_Advice_Thread		;Where to Start
+
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;show rebel settlements briefly
+			settlement_flash_start Bruges
+			settlement_flash_start Antwerp
+			settlement_flash_start Metz
+			settlement_flash_start Rennes
+			settlement_flash_start Bordeaux
+			settlement_flash_start Dijon
+			zoom_strat_camera 1.0
+			move_strat_camera 110, 120
+			campaign_wait 3
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 2
+		end_if
+
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 2
+		end_if
+
+		settlement_flash_stop Bruges
+		settlement_flash_stop Antwerp
+		settlement_flash_stop Metz
+		settlement_flash_stop Rennes
+		settlement_flash_stop Bordeaux
+		settlement_flash_stop Dijon
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;England
+			settlement_flash_start London
+			move_strat_camera 103, 131
+			campaign_wait 1
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;HRE
+			settlement_flash_start Frankfurt
+			move_strat_camera 120, 132
+			campaign_wait 1
+		end_if
+		
+		settlement_flash_stop London
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;Spain
+			settlement_flash_start Pamplona
+			move_strat_camera 102, 106
+			campaign_wait 1
+		end_if
+		
+		settlement_flash_stop Frankfurt
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;zoom to Dijon
+			settlement_flash_start Dijon
+			move_strat_camera 121, 123
+			zoom_strat_camera 0.5
+		end_if
+
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		settlement_flash_stop Pamplona
+		campaign_wait 1
+
+		settlement_flash_stop Dijon
+		
+		advance_advice_thread Campaign_Initial_6_Advice_Thread		;Where to Start
+		
+		move_strat_camera 112, 127			;Paris	113, 131
+		zoom_strat_camera 0.5
+
+		settlement_flash_start Angers
+		settlement_flash_start Paris
+		settlement_flash_start Rheims
+				
+		suspend_unscripted_advice false
+		inhibit_camera_input false
+		enable_save
+		
+		while I_CompareCounter Opened_Settlement_Scroll = 0
+		end_while
+
+		settlement_flash_stop Angers
+		settlement_flash_stop Paris
+		settlement_flash_stop Rheims
+		
+		terminate_monitor
+	end_monitor
+	
+	;not first campaign
+	monitor_conditions I_TurnNumber = 0
+		and I_LocalFaction france
+		and I_CampaignNumTimePlay > 1
+		and I_CampaignNumTimePlay < 9999
+		and I_AdvisorVerbosityLevel > 0
+		and I_FirstTimePlay france
+		
+		suspend_unscripted_advice true
+		inhibit_camera_input true
+		hide_ui
+		disable_movie_view
+		disable_save
+
+		campaign_wait 0.1
+	
+		while I_CompareCounter Opened_Faction_Overview_Scroll = 1
+		end_while
+		
+		;greeting
+		advance_advice_thread Campaign_Greeting_France_Advice_Thread
+
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		campaign_wait 1
+		
+		;To strengthen the kingdom of France, you should first unite France by capturing the nearby rebel settlements. 
+		;You will then need to contend with England to the north, the Holy Roman Empire to the east and Spain to the south. 
+		;The nearby Rebel town of Dijon will make an ideal first target.		
+		advance_advice_thread France_Initial_5_Advice_Thread		;Where to Start
+
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;show rebel settlements briefly
+			settlement_flash_start Bruges
+			settlement_flash_start Antwerp
+			settlement_flash_start Metz
+			settlement_flash_start Rennes
+			settlement_flash_start Bordeaux
+			settlement_flash_start Dijon
+; 			zoom_strat_camera 1.0
+; 			move_strat_camera 110, 125
+			campaign_wait 3
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 2
+		end_if
+
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 2
+		end_if
+
+		settlement_flash_stop Bruges
+		settlement_flash_stop Antwerp
+		settlement_flash_stop Metz
+		settlement_flash_stop Rennes
+		settlement_flash_stop Bordeaux
+		settlement_flash_stop Dijon
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;England
+			settlement_flash_start London
+			move_strat_camera 103, 131
+			campaign_wait 1
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;HRE
+			settlement_flash_start Frankfurt
+			move_strat_camera 120, 132
+			campaign_wait 1
+		end_if
+		
+		settlement_flash_stop London
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;Spain
+			settlement_flash_start Pamplona
+			move_strat_camera 102, 106
+			campaign_wait 1
+		end_if
+		
+		settlement_flash_stop Frankfurt
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;zoom to Dijon
+			settlement_flash_start Dijon
+			move_strat_camera 121, 123
+			zoom_strat_camera 0.5
+		end_if
+
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		settlement_flash_stop Pamplona
+		campaign_wait 1
+
+		settlement_flash_stop Dijon
+		move_strat_camera 112, 127			;Paris	113, 131
+		zoom_strat_camera 0.5
+		campaign_wait 1
+
+		suspend_unscripted_advice false
+		inhibit_camera_input false
+		show_ui
+		enable_save
+		
+		terminate_monitor
+	end_monitor
+		
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	; -- HRE --
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	
+	monitor_conditions I_TurnNumber = 0
+		and I_LocalFaction hre
+		and I_CampaignNumTimePlay = 1
+		and I_AdvisorVerbosityLevel > 0
+		
+		suspend_unscripted_advice true
+		inhibit_camera_input true
+		disable_save
+		
+		campaign_wait 0.1
+		snap_strat_camera 138, 147			;Frankfurt 138, 139
+		zoom_strat_camera 0.1
+				
+		advance_advice_thread HRE_Initial_1_Advice_Thread		;Imperial Campaign
+		
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 2
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 2
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 2
+			settlement_flash_start Frankfurt
+		end_if
+	
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		campaign_wait 1
+
+		settlement_flash_stop Frankfurt
+				
+		advance_advice_thread Campaign_Initial_2_Advice_Thread		;Campaign Goals
+		
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		campaign_wait 1
+		
+		select_ui_element 		faction_button
+		simulate_mouse_click 	lclick_up
+				
+		advance_advice_thread Campaign_Initial_3_Advice_Thread		;Achieving Victory
+		
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		campaign_wait 1
+
+		if I_CompareCounter Opened_Faction_Overview_Scroll = 1
+		
+			advance_advice_thread Campaign_Initial_4_Advice_Thread		;Expansion and Conquest
+			
+			while I_CompareCounter Opened_Faction_Overview_Scroll = 1
+			end_while
+			
+		end_if
+
+		advance_advice_thread Campaign_Initial_Goals_Button_Advice_Thread
+		
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+	
+		ui_flash_start faction_button
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+	
+		ui_flash_stop
+
+		campaign_wait 1
+
+		;Although the Holy Roman Empire is strong, it is surrounded by enemies. 
+		;You will need to contend with the French to the west, the Italians to the south, the Danes to the north 
+		;and the Poles to the east. You should first strengthen your position by conquering the rebels to the north-east. 
+		;The nearby Rebel town of Prague will make an ideal first target.		
+		advance_advice_thread HRE_Initial_5_Advice_Thread		;Where to Start
+
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		zoom_strat_camera 1.0
+		move_strat_camera 148, 126
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 2
+		end_if
+
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 2
+		end_if
+
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;french
+			settlement_flash_start Paris
+			move_strat_camera 131, 126
+			campaign_wait 0.5
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;italians
+			settlement_flash_start Milan
+			settlement_flash_start Venice
+			move_strat_camera 141, 108
+			campaign_wait 0.5
+		end_if
+		
+		settlement_flash_stop Paris
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;danes
+			settlement_flash_start Arhus
+			move_strat_camera 142, 142
+		end_if
+		
+		settlement_flash_stop Milan
+		settlement_flash_stop Venice
+
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 1
+		end_if
+
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;poles
+			move_strat_camera 155, 132
+			settlement_flash_start Cracow
+			campaign_wait 1
+		end_if
+		
+		settlement_flash_stop Arhus
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;zoom to Prague
+			move_strat_camera 157, 143
+			zoom_strat_camera 0.5
+			settlement_flash_start Magdeburg
+			settlement_flash_start Breslau
+			settlement_flash_start Hamburg
+			settlement_flash_start Stettin
+			settlement_flash_start Thorn
+			settlement_flash_start Prague
+			campaign_wait 1
+		end_if
+
+		settlement_flash_stop Cracow
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 2
+		end_if
+
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 1
+		end_if
+		
+		settlement_flash_stop Magdeburg
+		settlement_flash_stop Breslau
+		settlement_flash_stop Hamburg
+		settlement_flash_stop Stettin
+		settlement_flash_stop Thorn
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		campaign_wait 1
+
+		settlement_flash_stop Prague
+				
+		advance_advice_thread Campaign_Initial_6_Advice_Thread		;Where to Start
+
+		zoom_strat_camera 0.8
+		move_strat_camera 148, 126			;Frankfurt 138, 139
+
+		settlement_flash_start Frankfurt
+		settlement_flash_start Nuremburg
+		settlement_flash_start Vienna
+		settlement_flash_start Innsbruck
+		settlement_flash_start Hohenstauffen
+		
+		suspend_unscripted_advice false
+		inhibit_camera_input false
+		enable_save
+
+		while I_CompareCounter Opened_Settlement_Scroll = 0
+		end_while
+
+		settlement_flash_stop Frankfurt
+		settlement_flash_stop Nuremburg
+		settlement_flash_stop Vienna
+		settlement_flash_stop Innsbruck
+		settlement_flash_stop Hohenstauffen
+
+		terminate_monitor
+	end_monitor
+	
+	;not first campaign
+	monitor_conditions I_TurnNumber = 0
+		and I_LocalFaction hre
+		and I_CampaignNumTimePlay > 1
+		and I_CampaignNumTimePlay < 9999
+		and I_AdvisorVerbosityLevel > 0
+		and I_FirstTimePlay hre
+		
+		suspend_unscripted_advice true
+		inhibit_camera_input true
+		hide_ui
+		disable_movie_view
+		disable_save
+
+		campaign_wait 0.1
+		zoom_strat_camera 1.0
+		snap_strat_camera 148, 127			;Frankfurt 138, 139
+	
+		while I_CompareCounter Opened_Faction_Overview_Scroll = 1
+		end_while
+		
+		;greeting
+		advance_advice_thread Campaign_Greeting_HRE_Advice_Thread
+
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		campaign_wait 1
+		
+		;Although the Holy Roman Empire is strong, it is surrounded by enemies. 
+		;You will need to contend with the French to the west, the Italians to the south, the Danes to the north 
+		;and the Poles to the east. You should first strengthen your position by conquering the rebels to the north-east. 
+		;The nearby Rebel town of Prague will make an ideal first target.		
+		advance_advice_thread HRE_Initial_5_Advice_Thread		;Where to Start
+
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 2
+		end_if
+
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 2
+		end_if
+
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 1
+		end_if
+
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;french
+			settlement_flash_start Paris
+			move_strat_camera 129, 127
+			campaign_wait 0.5
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;italians
+			settlement_flash_start Milan
+			settlement_flash_start Venice
+			move_strat_camera 141, 110
+			campaign_wait 0.5
+		end_if
+		
+		settlement_flash_stop Paris
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;danes
+			settlement_flash_start Arhus
+			move_strat_camera 142, 152
+		end_if
+		
+		settlement_flash_stop Milan
+		settlement_flash_stop Venice
+
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 1
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;poles
+			move_strat_camera 155, 132
+			settlement_flash_start Cracow
+			campaign_wait 1
+		end_if
+
+		settlement_flash_stop Arhus
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;zoom to Prague
+			move_strat_camera 157, 144
+			zoom_strat_camera 0.5
+			settlement_flash_start Magdeburg
+			settlement_flash_start Breslau
+			settlement_flash_start Hamburg
+			settlement_flash_start Stettin
+			settlement_flash_start Thorn
+			settlement_flash_start Prague
+			campaign_wait 1
+		end_if
+
+		settlement_flash_stop Cracow
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 2
+		end_if
+
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 1
+		end_if
+		
+		settlement_flash_stop Magdeburg
+		settlement_flash_stop Breslau
+		settlement_flash_stop Hamburg
+		settlement_flash_stop Stettin
+		settlement_flash_stop Thorn
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		campaign_wait 1
+
+		settlement_flash_stop Prague
+		
+		zoom_strat_camera 0.8
+		move_strat_camera 148, 125			;Frankfurt 138, 139
+		campaign_wait 1
+		
+		suspend_unscripted_advice false
+		inhibit_camera_input false
+		show_ui
+		enable_save
+		
+		terminate_monitor
+	end_monitor
+		
+	
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	; -- Spain
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	
+	monitor_conditions I_TurnNumber = 0
+		and I_LocalFaction spain
+		and I_CampaignNumTimePlay = 1
+		and I_AdvisorVerbosityLevel > 0
+		
+		suspend_unscripted_advice true
+		inhibit_camera_input true
+		disable_save
+	
+		campaign_wait 0.1
+		
+		snap_strat_camera 74, 112			;Leon 74, 104
+		zoom_strat_camera 0.1
+			
+		advance_advice_thread Spain_Initial_1_Advice_Thread		;Spanish Campaign
+		
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 2
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 2
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 1
+			settlement_flash_start Leon
+		end_if
+	
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		campaign_wait 1
+
+		settlement_flash_stop Leon
+		
+		advance_advice_thread Campaign_Initial_2_Advice_Thread		;Campaign Goals
+		
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		campaign_wait 1
+		
+		select_ui_element 		faction_button
+		simulate_mouse_click 	lclick_up
+				
+		advance_advice_thread Campaign_Initial_3_Advice_Thread		;Achieving Victory
+		
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		campaign_wait 1
+
+		if I_CompareCounter Opened_Faction_Overview_Scroll = 1
+		
+			advance_advice_thread Campaign_Initial_4_Advice_Thread		;Expansion and Conquest
+			
+			while I_CompareCounter Opened_Faction_Overview_Scroll = 1
+			end_while
+		
+		end_if
+
+		advance_advice_thread Campaign_Initial_Goals_Button_Advice_Thread
+		
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+	
+		ui_flash_start faction_button
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+	
+		ui_flash_stop
+
+		campaign_wait 1
+
+		;You are sharing the Iberian Peninsula with the much-feared Moors. You should work with the 
+		;Portuguese for now to reclaim the Peninsula from the Moors to the south. You can then expand 
+		;south into Africa, but be wary of the French to the north. The nearby rebel town of Valencia will make an ideal first target.		
+		advance_advice_thread Spain_Initial_5_Advice_Thread		;Where to Start
+
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		zoom_strat_camera 1.0
+		move_strat_camera 76, 80
+
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 3
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Lisbon
+			settlement_flash_start Pamplona
+			campaign_wait 2
+		end_if
+		
+		settlement_flash_stop Lisbon
+		settlement_flash_stop Pamplona
+
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Granada
+			settlement_flash_start Cordoba
+			move_strat_camera 76, 70
+			campaign_wait 2
+		end_if
+		
+		settlement_flash_stop Granada
+		settlement_flash_stop Cordoba
+
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Toulouse
+			settlement_flash_start Angers
+			move_strat_camera 90, 100
+			campaign_wait 2
+		end_if
+		
+		settlement_flash_stop Toulouse
+		settlement_flash_stop Angers
+
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;zoom to Valencia
+			settlement_flash_start Valencia
+			move_strat_camera 92, 86
+			zoom_strat_camera 0.5
+		end_if
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		campaign_wait 1
+
+		settlement_flash_stop Valencia
+		
+		advance_advice_thread Campaign_Initial_6_Advice_Thread		;Where to Start
+
+		move_strat_camera 85, 90			;Leon 74, 104
+		zoom_strat_camera 0.5
+
+		inhibit_camera_input false
+		suspend_unscripted_advice false
+		enable_save
+
+		settlement_flash_start Leon
+		settlement_flash_start Toledo
+				
+		while I_CompareCounter Opened_Settlement_Scroll = 0
+		end_while
+
+		settlement_flash_stop Leon
+		settlement_flash_stop Toledo
+
+		terminate_monitor
+	end_monitor
+	
+	;not first campaign
+	monitor_conditions I_TurnNumber = 0
+		and I_LocalFaction spain
+		and I_CampaignNumTimePlay > 1
+		and I_CampaignNumTimePlay < 9999
+		and I_AdvisorVerbosityLevel > 0
+		and I_FirstTimePlay spain
+		
+		suspend_unscripted_advice true
+		inhibit_camera_input true
+		hide_ui
+		disable_movie_view
+		disable_save
+
+		campaign_wait 0.1
+		snap_strat_camera 76, 98			;Leon 74, 104
+		zoom_strat_camera 0.5
+			
+		while I_CompareCounter Opened_Faction_Overview_Scroll = 1
+		end_while
+		
+		;greeting
+		advance_advice_thread Campaign_Greeting_Spain_Advice_Thread
+
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+	
+		campaign_wait 1
+	
+		;You are sharing the Iberian Peninsula with the much-feared Moors. You should work with the 
+		;Portuguese for now to reclaim the Peninsula from the Moors to the south. You can then expand 
+		;south into Africa, but be wary of the French to the north. The nearby rebel town of Valencia will make an ideal first target.		
+		advance_advice_thread Spain_Initial_5_Advice_Thread		;Where to Start
+
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 2
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 2
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			zoom_strat_camera 1.0
+			campaign_wait 1
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Lisbon
+			settlement_flash_start Pamplona
+			campaign_wait 2
+		end_if
+		
+		settlement_flash_stop Lisbon
+		settlement_flash_stop Pamplona
+
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Granada
+			settlement_flash_start Cordoba
+			move_strat_camera 76, 70
+			campaign_wait 2
+		end_if
+		
+		settlement_flash_stop Granada
+		settlement_flash_stop Cordoba
+
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Toulouse
+			settlement_flash_start Angers
+			move_strat_camera 90, 100
+			campaign_wait 2
+		end_if
+		
+		settlement_flash_stop Toulouse
+		settlement_flash_stop Angers
+
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;zoom to Valencia
+			settlement_flash_start Valencia
+			move_strat_camera 92, 86
+			zoom_strat_camera 0.5
+		end_if
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		campaign_wait 1
+
+		settlement_flash_stop Valencia
+
+		move_strat_camera 85, 90			;Leon 74, 104
+		zoom_strat_camera 0.5
+		campaign_wait 1
+		
+		suspend_unscripted_advice false
+		inhibit_camera_input false
+		show_ui
+		enable_save
+		
+		terminate_monitor
+	end_monitor
+	
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	; -- Venice
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	
+	monitor_conditions I_TurnNumber = 0
+		and I_LocalFaction venice
+		and I_CampaignNumTimePlay = 1
+		and I_AdvisorVerbosityLevel > 0
+		
+		suspend_unscripted_advice true
+		inhibit_camera_input true
+		disable_save
+		
+		campaign_wait 0.1
+		
+		snap_strat_camera 146, 116			;Venice 146, 108
+		zoom_strat_camera 0.1
+		
+		advance_advice_thread Venice_Initial_1_Advice_Thread		;Venetian Campaign
+		
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+	
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 3
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 2
+		end_if
+				
+		settlement_flash_start Venice
+	
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		campaign_wait 1
+
+		settlement_flash_stop Venice
+		
+		advance_advice_thread Campaign_Initial_2_Advice_Thread		;Campaign Goals
+		
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		campaign_wait 1
+		
+		select_ui_element 		faction_button
+		simulate_mouse_click 	lclick_up
+				
+		advance_advice_thread Campaign_Initial_3_Advice_Thread		;Achieving Victory
+		
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		campaign_wait 1
+
+		if I_CompareCounter Opened_Faction_Overview_Scroll = 1
+		
+			advance_advice_thread Campaign_Initial_4_Advice_Thread		;Expansion and Conquest
+			
+			while I_CompareCounter Opened_Faction_Overview_Scroll = 1
+			end_while
+			
+		end_if
+
+		advance_advice_thread Campaign_Initial_Goals_Button_Advice_Thread
+		
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+	
+		ui_flash_start faction_button
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+	
+		ui_flash_stop
+
+		campaign_wait 1
+
+		;Venice's lands are divided and surrounded by enemies. You will need to use your legendary navy to conquer your rivals. 
+		;Your best plan is to move east by land and south by sea, but be wary of the Byzantines and the Turks. 
+		;You should also fortify your regions against Milan and the Holy Roman empire to the west. 
+		;The nearby rebel town of Zagreb will make an ideal first target.
+		advance_advice_thread Venice_Initial_5_Advice_Thread		;Where to Start
+
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		zoom_strat_camera 1.0
+		move_strat_camera 161, 100
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 3
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 2
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;east
+			move_strat_camera 180, 100
+			campaign_wait 1
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;south
+			move_strat_camera 186, 64
+			settlement_flash_start Corinth
+			settlement_flash_start Thessalonica
+			campaign_wait 1
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;hre and milan
+			settlement_flash_start Milan
+			settlement_flash_start Genoa
+			settlement_flash_start Innsbruck
+			settlement_flash_start Bologna
+			move_strat_camera 141, 108
+			zoom_strat_camera 0.5
+			campaign_wait 2
+		end_if
+		
+		settlement_flash_stop Corinth
+		settlement_flash_stop Thessalonica
+		settlement_flash_stop Milan
+		settlement_flash_stop Genoa
+		settlement_flash_stop Innsbruck
+		settlement_flash_stop Bologna
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;zoom to Zagreb
+			settlement_flash_start Zagreb
+			move_strat_camera 160, 111
+		end_if
+	
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		campaign_wait 1
+
+		settlement_flash_stop Zagreb
+		
+		advance_advice_thread Campaign_Initial_6_Advice_Thread		;Where to Start
+
+		move_strat_camera 159, 101			;Venice 149, 109
+		zoom_strat_camera 0.5
+
+		inhibit_camera_input false
+		suspend_unscripted_advice false
+		enable_save
+
+		settlement_flash_start Venice
+		settlement_flash_start Ragusa
+				
+		while I_CompareCounter Opened_Settlement_Scroll = 0
+		end_while
+
+		settlement_flash_stop Venice
+		settlement_flash_stop Ragusa
+
+		terminate_monitor
+	end_monitor
+		
+	;not first campaign
+	monitor_conditions I_TurnNumber = 0
+		and I_LocalFaction venice
+ 		and I_CampaignNumTimePlay > 1
+		and I_CampaignNumTimePlay < 9999
+		and I_AdvisorVerbosityLevel > 0
+		and I_FirstTimePlay venice
+		
+		suspend_unscripted_advice true
+		inhibit_camera_input true
+		hide_ui
+		disable_movie_view
+		disable_save
+		
+		campaign_wait 0.1
+	
+		while I_CompareCounter Opened_Faction_Overview_Scroll = 1
+		end_while
+		
+		;greeting
+		advance_advice_thread Campaign_Greeting_Venice_Advice_Thread
+
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		campaign_wait 1
+		
+		;Venice's lands are divided and surrounded by enemies. You will need to use your legendary navy to conquer your rivals. 
+		;Your best plan is to move east by land and south by sea, but be wary of the Byzantines and the Turks. 
+		;You should also fortify your regions against Milan and the Holy Roman empire to the west. 
+		;The nearby rebel town of Zagreb will make an ideal first target.
+		advance_advice_thread Venice_Initial_5_Advice_Thread		;Where to Start
+
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		zoom_strat_camera 1.0
+		move_strat_camera 161, 100
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 3
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 2
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;east
+			move_strat_camera 180, 100
+			campaign_wait 1
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;south
+			move_strat_camera 186, 64
+			settlement_flash_start Corinth
+			settlement_flash_start Thessalonica
+			campaign_wait 1
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;hre and milan
+			settlement_flash_start Milan
+			settlement_flash_start Genoa
+			settlement_flash_start Innsbruck
+			settlement_flash_start Bologna
+			move_strat_camera 141, 108
+			zoom_strat_camera 0.5
+			campaign_wait 2
+		end_if
+		
+		settlement_flash_stop Corinth
+		settlement_flash_stop Thessalonica
+		settlement_flash_stop Milan
+		settlement_flash_stop Genoa
+		settlement_flash_stop Innsbruck
+		settlement_flash_stop Bologna
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;zoom to Zagreb
+			settlement_flash_start Zagreb
+			move_strat_camera 160, 111
+		end_if
+	
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		campaign_wait 1
+
+		settlement_flash_stop Zagreb
+
+		move_strat_camera 159, 101			;Venice 149, 109
+		zoom_strat_camera 0.5
+		campaign_wait 1
+
+		suspend_unscripted_advice false
+		inhibit_camera_input false
+		show_ui
+		enable_save
+		
+		terminate_monitor
+	end_monitor
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+;;;;;;;;;;;;;		MINOR FACTIONS		;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+	
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	; -- Sicily
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	
+	monitor_conditions I_TurnNumber = 0
+		and I_LocalFaction sicily
+		and I_AdvisorVerbosityLevel > 0
+ 		and I_FirstTimePlay sicily
+		and I_CampaignNumTimePlay < 9999
+
+		suspend_unscripted_advice true
+		inhibit_camera_input true
+		hide_ui
+		disable_movie_view
+		disable_save
+		;Greetings, Sire. The Kingdom of Sicily awaits your orders. Your kingdom is surrounded by Italians and the Holy Roman Empire to the North, 
+		;the Byzantines to the East and the Moors to the South. 
+		;It would be prudent to first acquire the nearby rebel settlements on the islands to the West, 
+		;then move to establish a foothold in Africa to the south-west and Greece to the East.
+		advance_advice_thread Sicily_Initial_Advice_Thread		;Where to Start
+		campaign_wait 0.1
+		zoom_strat_camera 1.0
+		snap_strat_camera 150, 70			;Palermo 150, 70
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 4.5
+		end_if
+		
+			
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Bologna
+			settlement_flash_start Venice
+			settlement_flash_start Genoa
+			settlement_flash_start Milan
+			settlement_flash_start Innsbruck
+			move_strat_camera 149, 96
+			campaign_wait 1.25
+		end_if
+		
+			settlement_flash_stop Bologna
+			settlement_flash_stop Venice
+			settlement_flash_stop Genoa
+			settlement_flash_stop Milan
+			settlement_flash_stop Innsbruck
+		
+			
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+		     settlement_flash_start Thessalonica
+		     move_strat_camera 175, 87
+		   campaign_wait 2
+		end_if
+	  
+			settlement_flash_stop Thessalonica
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+		   move_strat_camera 141, 84
+		   settlement_flash_start Ajaccio
+		   settlement_flash_start Cagliari
+		   campaign_wait 2
+		end_if
+		
+		settlement_flash_stop Ajaccio
+		settlement_flash_stop Cagliari
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+		   move_strat_camera 173, 74
+		   settlement_flash_start Durazzo
+		   settlement_flash_start Corinth
+		    campaign_wait 1
+		end_if
+		
+	
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while   
+		
+		campaign_wait 1
+
+		settlement_flash_stop Durazzo
+		settlement_flash_stop Corinth
+		move_strat_camera 150, 70			;Palermo 150, 70
+		zoom_strat_camera 0.5
+		campaign_wait 1
+		   
+		suspend_unscripted_advice false
+		inhibit_camera_input false
+		show_ui
+		enable_save
+		
+		terminate_monitor
+	end_monitor
+
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	; -- Milan
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	
+	monitor_conditions I_TurnNumber = 0
+		and I_LocalFaction milan
+		and I_AdvisorVerbosityLevel > 0
+ 		and I_FirstTimePlay milan
+		and I_CampaignNumTimePlay < 9999
+
+		suspend_unscripted_advice true
+		inhibit_camera_input true
+		hide_ui
+		disable_movie_view
+		disable_save
+		;Buongiorno, Duke. Welcome to the Duchy of Milan. Your lands are bordered by the Holy Roman Empire to the North, 
+		;Venice to the East, the Papal States to the South and the French to the West. 
+		;It would be wise to move to conquer the rebels on the islands to the South, then expand your territory into France to the North-West.
+		advance_advice_thread Milan_Initial_Advice_Thread		;Where to Start
+		
+		campaign_wait 0.1
+		zoom_strat_camera 1.0
+		snap_strat_camera 136, 111			;Milan 136, 111
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 6.0
+		end_if
+		
+			
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Hohenstauffen
+			settlement_flash_start Nuremburg
+			settlement_flash_start Innsbruck
+			campaign_wait 2.0
+		end_if
+		
+			settlement_flash_stop Hohenstauffen
+			settlement_flash_stop Nuremburg
+			settlement_flash_stop Innsbruck
+		
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Venice
+			campaign_wait 1.5
+		end_if	
+		
+			settlement_flash_stop Venice
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Rome
+			;settlement_flash_start Marseille
+			move_strat_camera 135, 101
+			campaign_wait 1.0
+		end_if
+		
+			settlement_flash_stop Rome
+			campaign_wait 0.5
+			
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;settlement_flash_start Rome
+			settlement_flash_start Marseille
+			move_strat_camera 135, 101
+			campaign_wait 2.0
+		end_if
+		
+			
+			settlement_flash_stop Marseille
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			;settlement_flash_start Ajaccio
+		    ;settlement_flash_start Cagliari
+			move_strat_camera 135, 86
+			campaign_wait 1.0
+		end_if
+		
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Ajaccio
+		    settlement_flash_start Cagliari
+			move_strat_camera 135, 86
+			campaign_wait 1.25
+		end_if
+		
+			settlement_flash_stop Ajaccio
+			settlement_flash_stop Cagliari
+				
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Bern
+		    settlement_flash_start Hohenstauffen
+		    ;settlement_flash_start Metz
+		    settlement_flash_start Dijon
+			move_strat_camera 136, 108
+			campaign_wait 1.0
+		end_if
+		
+			settlement_flash_stop Bern
+			settlement_flash_stop Hohenstauffen	
+			settlement_flash_stop Metz
+			settlement_flash_stop Dijon
+				
+		;move_strat_camera 136, 111			;Milan 136, 111	
+		;campaign_wait 0.1
+		zoom_strat_camera 0.5
+		campaign_wait 1
+			
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		suspend_unscripted_advice false
+		inhibit_camera_input false
+		show_ui
+		enable_save
+		
+		terminate_monitor
+	end_monitor
+	
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	; -- Scotland
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	
+	monitor_conditions I_TurnNumber = 0
+		and I_LocalFaction scotland
+		and I_AdvisorVerbosityLevel > 0
+ 		and I_FirstTimePlay scotland
+		and I_CampaignNumTimePlay < 9999
+
+		suspend_unscripted_advice true
+		inhibit_camera_input true
+		hide_ui
+		disable_movie_view
+		disable_save
+		
+		advance_advice_thread Scotland_Initial_Advice_Thread		;Where to Start
+		campaign_wait 0.1
+		zoom_strat_camera 1.0
+		snap_strat_camera 102, 174			;Edinburgh 102, 174
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 5.0
+		end_if
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 99, 164
+		campaign_wait 1.0
+		end_if
+			
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Dublin
+			settlement_flash_start Caernarvon
+			settlement_flash_start York
+			campaign_wait 3.0
+		end_if
+		
+			settlement_flash_stop Dublin
+			settlement_flash_stop York
+			settlement_flash_stop Caernarvon
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 106, 152
+		campaign_wait 1.0
+		end_if
+			
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start London
+			settlement_flash_start Nottingham
+			campaign_wait 1.5
+		end_if
+		
+			settlement_flash_stop London
+			settlement_flash_stop Nottingham
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 124, 165
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Arhus
+			campaign_wait 1.0
+		end_if
+		
+			settlement_flash_stop Arhus
+			
+			
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 117, 150
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Bruges
+			settlement_flash_start Antwerp
+			campaign_wait 3.0
+		end_if
+		
+			settlement_flash_stop Bruges
+			settlement_flash_stop Antwerp
+			
+		move_strat_camera 102, 174
+			campaign_wait 0.25
+		zoom_strat_camera 0.5
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		suspend_unscripted_advice false
+		inhibit_camera_input false
+		show_ui
+		enable_save
+		
+		terminate_monitor
+	end_monitor
+
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	; -- Byzantium
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	
+	monitor_conditions I_TurnNumber = 0
+		and I_LocalFaction byzantium
+		and I_AdvisorVerbosityLevel > 0
+ 		and I_FirstTimePlay byzantium
+		and I_CampaignNumTimePlay < 9999
+
+		suspend_unscripted_advice true
+		inhibit_camera_input true
+		hide_ui
+		disable_movie_view
+		disable_save
+		
+		advance_advice_thread Byzantium_Initial_Advice_Thread		;Where to Start
+		campaign_wait 0.1
+		snap_strat_camera 213, 93
+		zoom_strat_camera 1.0					;Constantinople 213, 93
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 4.0
+		end_if
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 201, 79
+			campaign_wait 1.0
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Constantinople
+			settlement_flash_start Nicaea
+			settlement_flash_start Thessalonica
+			settlement_flash_start Corinth
+		campaign_wait 1.0
+		end_if
+		   
+		    settlement_flash_stop Constantinople
+		    settlement_flash_stop Nicaea
+		    settlement_flash_stop Thessalonica
+		    settlement_flash_stop Corinth
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 200, 97
+		campaign_wait 2.0
+		end_if	
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Bucharest
+			settlement_flash_start Sofia
+			
+			campaign_wait 2.0
+		end_if
+		
+			settlement_flash_stop Bucharest
+			settlement_flash_stop Sofia
+			
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 218, 84
+			settlement_flash_start Iconium
+			campaign_wait 2.0
+			end_if
+			settlement_flash_stop Iconium
+		
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 183, 105
+			settlement_flash_start Bran
+			settlement_flash_start Budapest
+			settlement_flash_start Ragusa
+		campaign_wait 2.5
+		end_if
+		
+		settlement_flash_stop Bran
+		settlement_flash_stop Budapest
+		settlement_flash_stop Ragusa
+		
+		
+		move_strat_camera 213, 93
+			campaign_wait 0.25
+		zoom_strat_camera 0.5
+		
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		
+		suspend_unscripted_advice false
+		inhibit_camera_input false
+		show_ui
+		enable_save
+		
+		terminate_monitor
+	end_monitor
+
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	; -- Russia
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	
+	monitor_conditions I_TurnNumber = 0
+		and I_LocalFaction russia
+		and I_AdvisorVerbosityLevel > 0
+ 		and I_FirstTimePlay russia
+		and I_CampaignNumTimePlay < 9999
+
+		suspend_unscripted_advice true
+		inhibit_camera_input true
+		hide_ui
+		disable_movie_view
+		disable_save
+		
+		advance_advice_thread Russia_Initial_Advice_Thread		;Where to Start
+		campaign_wait 0.1
+		snap_strat_camera 202, 179				;Novgorod 202, 179
+		zoom_strat_camera 1.0					
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 6.0
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 222, 166
+			campaign_wait 1.5
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Moscow
+			settlement_flash_start Smolensk
+			campaign_wait 2.0
+		end_if
+		
+			settlement_flash_stop Moscow
+			settlement_flash_stop Smolensk
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 193, 168
+			;campaign_wait 1.0
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Riga
+			settlement_flash_start Helsinki
+			settlement_flash_start Vilnius
+			campaign_wait 1.0
+		end_if
+		   
+		    settlement_flash_stop Riga
+		    settlement_flash_stop Helsinki
+		    settlement_flash_stop Vilnius
+		    			
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 160, 167
+			campaign_wait 1.0
+		end_if    
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Arhus
+			campaign_wait 2.0
+		end_if
+		
+		settlement_flash_stop Arhus
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 202, 179
+		end_if	   
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		move_strat_camera 202, 179
+			campaign_wait 0.25
+		zoom_strat_camera 0.5
+		
+		suspend_unscripted_advice false
+		inhibit_camera_input false
+		show_ui
+		enable_save
+		
+		terminate_monitor
+	end_monitor
+
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	; -- Moors
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	
+	monitor_conditions I_TurnNumber = 0
+		and I_LocalFaction moors
+		and I_AdvisorVerbosityLevel > 0
+ 		and I_FirstTimePlay moors
+		and I_CampaignNumTimePlay < 9999
+
+		suspend_unscripted_advice true
+		inhibit_camera_input true
+		hide_ui
+		disable_movie_view
+		disable_save
+		
+		advance_advice_thread Moors_Initial_Advice_Thread		;Where to Start
+		
+		campaign_wait 0.1
+		snap_strat_camera 71, 80				;Cordoba 71, 80
+		zoom_strat_camera 1.0					
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 5.0
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 84, 89
+			campaign_wait 1.5
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Valencia
+			settlement_flash_start Zaragoza
+			campaign_wait 2.0
+		end_if
+		
+			settlement_flash_stop Valencia
+			settlement_flash_stop Zaragoza
+		
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 66, 99
+			end_if
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Toledo
+			settlement_flash_start Leon
+			settlement_flash_start Lisbon
+			campaign_wait 2.0
+		end_if
+		
+			settlement_flash_stop Toledo
+			settlement_flash_stop Leon
+			settlement_flash_stop Lisbon
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 122, 68
+			end_if
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Tunis
+			campaign_wait 2.0
+		end_if
+		
+		settlement_flash_stop Tunis
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 128, 88
+			end_if
+				
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Milan
+			settlement_flash_start Genoa
+			settlement_flash_start Bologna
+			settlement_flash_start Venice
+			campaign_wait 2.0
+		end_if
+		
+			settlement_flash_stop Milan
+			settlement_flash_stop Genoa
+			settlement_flash_stop Bologna
+			settlement_flash_stop Venice
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 78, 90
+			campaign_wait 1.0
+			end_if
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 71, 80
+			end_if
+			
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		move_strat_camera 71, 80
+			campaign_wait 0.25
+		zoom_strat_camera 0.5
+
+		suspend_unscripted_advice false
+		inhibit_camera_input false
+		show_ui
+		enable_save
+		
+		terminate_monitor
+	end_monitor
+
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	; -- Turks
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	
+	monitor_conditions I_TurnNumber = 0
+		and I_LocalFaction turks
+		and I_AdvisorVerbosityLevel > 0
+ 		and I_FirstTimePlay turks
+		and I_CampaignNumTimePlay < 9999
+
+		suspend_unscripted_advice true
+		inhibit_camera_input true
+		hide_ui
+		disable_movie_view
+		disable_save
+		
+		advance_advice_thread Turks_Initial_Advice_Thread		;Where to Start
+		campaign_wait 0.1
+		snap_strat_camera 232, 76				;Iconium 232, 76
+		zoom_strat_camera 1.0					
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 5.0
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 253, 59
+			campaign_wait 0.5
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Adana
+			settlement_flash_start Aleppo
+			settlement_flash_start Antioch
+			settlement_flash_start Damascus
+			settlement_flash_start Edessa
+			campaign_wait 1.5
+			settlement_flash_stop Adana
+			settlement_flash_stop Aleppo
+			settlement_flash_stop Antioch
+			settlement_flash_stop Damascus
+			settlement_flash_stop Edessa
+			settlement_flash_stop Jerusalem
+			settlement_flash_start Jerusalem
+			campaign_wait 1.5
+		end_if
+			
+		
+		
+			settlement_flash_stop Adana
+			settlement_flash_stop Aleppo
+			settlement_flash_stop Antioch
+			settlement_flash_stop Damascus
+			settlement_flash_stop Edessa
+			settlement_flash_stop Jerusalem
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 239, 45
+			end_if
+			
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Alexandria
+			settlement_flash_start Gaza
+			campaign_wait 2.0
+		end_if
+		
+			settlement_flash_stop Alexandria
+			settlement_flash_stop Gaza
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 224, 81
+			end_if
+			
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Constantinople
+			settlement_flash_start Nicaea
+			campaign_wait 2.0
+		end_if
+		
+			settlement_flash_stop Constantinople
+			settlement_flash_stop Nicaea
+		
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 203, 98
+			campaign_wait 1.0
+			end_if
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 232, 76
+			end_if
+			
+		move_strat_camera 232, 76
+			campaign_wait 0.25
+		zoom_strat_camera 0.5
+		
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		suspend_unscripted_advice false
+		inhibit_camera_input false
+		show_ui
+		enable_save
+		
+		terminate_monitor
+	end_monitor
+
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	; -- Egypt
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	
+	monitor_conditions I_TurnNumber = 0
+		and I_LocalFaction egypt
+		and I_AdvisorVerbosityLevel > 0
+ 		and I_FirstTimePlay egypt
+		and I_CampaignNumTimePlay < 9999
+
+		suspend_unscripted_advice true
+		inhibit_camera_input true
+		hide_ui
+		disable_movie_view
+		disable_save
+		
+		advance_advice_thread Egypt_Initial_Advice_Thread		;Where to Start
+		campaign_wait 0.1
+		snap_strat_camera 235, 32				;Cairo 71, 80
+		zoom_strat_camera 1.0					
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 5.0
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 253, 63
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Adana
+			settlement_flash_start Acre
+			settlement_flash_start Aleppo
+			settlement_flash_start Antioch
+			settlement_flash_start Damascus
+			settlement_flash_start Edessa
+			settlement_flash_start Jerusalem
+			campaign_wait 2.0
+		end_if
+			settlement_flash_stop Adana
+			settlement_flash_stop Aleppo
+			settlement_flash_stop Antioch
+			settlement_flash_stop Damascus
+			settlement_flash_stop Edessa
+			settlement_flash_stop Acre
+			settlement_flash_stop Jerusalem	
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 262, 80
+			end_if
+			
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Mosul
+			settlement_flash_start Caesarea
+			settlement_flash_start Yerevan
+			campaign_wait 2.0
+		end_if
+		
+			settlement_flash_stop Mosul
+			settlement_flash_stop Caesarea
+			settlement_flash_stop Yerevan
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 207, 44
+			end_if
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 169, 73
+			campaign_wait 1.0
+			end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 235, 32
+			end_if
+			
+		move_strat_camera 235, 32
+			campaign_wait 0.25
+		zoom_strat_camera 0.5
+		
+				
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		suspend_unscripted_advice false
+		inhibit_camera_input false
+		show_ui
+		enable_save
+		
+		terminate_monitor
+	end_monitor
+
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	; -- Denmark
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	
+	monitor_conditions I_TurnNumber = 0
+		and I_LocalFaction denmark
+		and I_AdvisorVerbosityLevel > 0
+ 		and I_FirstTimePlay denmark
+		and I_CampaignNumTimePlay < 9999
+
+		suspend_unscripted_advice true
+		inhibit_camera_input true
+		hide_ui
+		disable_movie_view
+		disable_save
+		
+		advance_advice_thread Denmark_Initial_Advice_Thread		;Where to Start
+campaign_wait 0.1
+		snap_strat_camera 141, 166				;Arhus 141, 166
+		zoom_strat_camera 1.0					
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			campaign_wait 6.5
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 145, 167
+		end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Oslo
+			settlement_flash_start Stockholm
+			settlement_flash_start Stettin
+			settlement_flash_start Hamburg
+			campaign_wait 2.5
+		end_if
+			settlement_flash_stop Oslo
+			settlement_flash_stop Stockholm
+			settlement_flash_stop Stettin
+			settlement_flash_stop Hamburg
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 189, 168
+			end_if
+		
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Riga
+			settlement_flash_start Helsinki
+			settlement_flash_start Vilnius
+			settlement_flash_start Novgorod
+			campaign_wait 2.0
+		end_if
+			settlement_flash_stop Riga
+			settlement_flash_stop Helsinki
+			settlement_flash_stop Vilnius
+			settlement_flash_stop Novgorod
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 155, 138
+			end_if
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Cracow
+			settlement_flash_start Nuremburg
+			settlement_flash_start Frankfurt
+			campaign_wait 2.0
+		end_if
+			
+			settlement_flash_stop Cracow
+			settlement_flash_stop Nuremburg
+			settlement_flash_stop Frankfurt
+		
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 141, 166
+			end_if
+			
+		move_strat_camera 141, 166
+			campaign_wait 0.25
+		zoom_strat_camera 0.5
+			
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		suspend_unscripted_advice false
+		inhibit_camera_input false
+		show_ui
+		enable_save
+		
+		terminate_monitor
+	end_monitor
+	
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	; -- Portugal
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	
+	monitor_conditions I_TurnNumber = 0
+		and I_LocalFaction portugal
+		and I_AdvisorVerbosityLevel > 0
+ 		and I_FirstTimePlay portugal
+		and I_CampaignNumTimePlay < 9999
+
+		suspend_unscripted_advice true
+		inhibit_camera_input true
+		hide_ui
+		disable_movie_view
+		disable_save
+		
+		advance_advice_thread Portugal_Initial_Advice_Thread		;Where to Start
+
+		campaign_wait 0.1
+		snap_strat_camera 55, 88				;Lisbon 55, 88
+		zoom_strat_camera 1.0					
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+			campaign_wait 2.0
+		
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 73, 90
+			end_if
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Lisbon
+			settlement_flash_start Pamplona
+			campaign_wait 1.5
+			end_if
+		
+			settlement_flash_stop Lisbon
+			settlement_flash_stop Pamplona
+			
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Leon
+			settlement_flash_start Toledo
+			settlement_flash_start Cordoba
+			campaign_wait 2.5
+		end_if
+			settlement_flash_stop Leon
+			settlement_flash_stop Toledo
+			settlement_flash_stop Cordoba
+					
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 93, 95
+			campaign_wait 1.0
+			end_if
+		
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Zaragoza
+			campaign_wait 1.0
+		end_if
+			
+		settlement_flash_stop Zaragoza
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 93, 72
+			campaign_wait 0.5
+			end_if
+		
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 100, 105
+			campaign_wait 0.5
+			end_if	
+			
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 55, 88
+			end_if
+			
+		move_strat_camera 55, 88
+			campaign_wait 0.25
+		zoom_strat_camera 0.5	
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		suspend_unscripted_advice false
+		inhibit_camera_input false
+		show_ui
+		enable_save
+		
+		terminate_monitor
+	end_monitor
+
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	; -- Poland
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	
+	monitor_conditions I_TurnNumber = 0
+		and I_LocalFaction poland
+		and I_AdvisorVerbosityLevel > 0
+ 		and I_FirstTimePlay poland
+		and I_CampaignNumTimePlay < 9999
+
+		suspend_unscripted_advice true
+		inhibit_camera_input true
+		hide_ui
+		disable_movie_view
+		disable_save
+		
+		advance_advice_thread Poland_Initial_Advice_Thread		;Where to Start
+		campaign_wait 0.1
+		snap_strat_camera 174, 136				;Krakow Cracow 174, 136
+		zoom_strat_camera 1.0					
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+			campaign_wait 7.5
+		
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 168, 143
+			end_if
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Thorn
+			settlement_flash_start Breslau
+			campaign_wait 2.5
+			end_if
+		
+			settlement_flash_stop Thorn
+			settlement_flash_stop Breslau
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 153, 138
+			end_if
+			
+		if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Nuremburg
+			campaign_wait 2.5
+		end_if
+			settlement_flash_stop Nuremburg
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 153, 165
+			end_if
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Arhus
+			settlement_flash_start Stockholm
+			campaign_wait 1.5
+			end_if
+			
+			settlement_flash_stop Arhus
+			settlement_flash_stop Stockholm
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 180, 170
+			end_if
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Helsinki
+			settlement_flash_start Riga
+			settlement_flash_start Novgorod
+			campaign_wait 1.5
+			end_if
+			
+			settlement_flash_stop Helsinki
+			settlement_flash_stop Riga
+			settlement_flash_stop Novgorod
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 174, 136
+			end_if
+			
+		move_strat_camera 174, 136
+			campaign_wait 0.25
+		zoom_strat_camera 0.5
+					
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		suspend_unscripted_advice false
+		inhibit_camera_input false
+		show_ui
+		enable_save
+		
+		terminate_monitor
+	end_monitor
+
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	; -- Hungary
+	;;;;;;;;;;;;;;;;;;;;;;;;
+	
+	monitor_conditions I_TurnNumber = 0
+		and I_LocalFaction hungary
+		and I_AdvisorVerbosityLevel > 0
+ 		and I_FirstTimePlay hungary
+		and I_CampaignNumTimePlay < 9999
+
+		suspend_unscripted_advice true
+		inhibit_camera_input true
+		hide_ui
+		disable_movie_view
+		disable_save
+		
+		advance_advice_thread Hungary_Initial_Advice_Thread		;Where to Start
+		campaign_wait 0.1
+		snap_strat_camera 172, 122				;Budapest 172, 122
+		zoom_strat_camera 1.0					
+		while not I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+		
+			campaign_wait 7.0
+		
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Vienna
+			campaign_wait 1.5
+			end_if
+			
+			settlement_flash_stop Vienna
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Cracow
+			campaign_wait 1.0
+			end_if
+			
+			settlement_flash_stop Cracow
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 186, 97
+			end_if
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Thessalonica
+			campaign_wait 2.0
+			end_if
+			
+			settlement_flash_stop Thessalonica
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 196, 104
+			end_if
+		
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			settlement_flash_start Sofia
+			settlement_flash_start Bucharest
+			campaign_wait 2.0
+			end_if
+			
+			settlement_flash_stop Sofia
+			settlement_flash_stop Bucharest
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 220, 129
+			campaign_wait 0.5
+			end_if
+			
+			if I_AdvisorSpeechPlaying and I_AdvisorVisible
+			move_strat_camera 172, 122
+			end_if
+			
+		move_strat_camera 172, 122
+			campaign_wait 0.25
+		zoom_strat_camera 0.5
+		
+		while I_AdvisorSpeechPlaying
+			and I_AdvisorVisible
+		end_while
+
+		suspend_unscripted_advice false
+		inhibit_camera_input false
+		show_ui
+		enable_save
+		
+		terminate_monitor
+	end_monitor
+		        
+        ; keep script unfinised until last monitor termination
+	wait_monitors
+
+end_script
+

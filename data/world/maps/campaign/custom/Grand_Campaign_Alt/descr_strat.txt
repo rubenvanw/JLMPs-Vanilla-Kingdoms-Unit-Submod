@@ -5057,7 +5057,7 @@ unit		S Peasant Archers			exp 0 armour 0 weapon_lvl 0
 character	Kyriakos Branas, general, male, age 30, x 191, y 71
 army
 unit		Byzantine Lancers			exp 0 armour 0 weapon_lvl 0
-unit		Menaulatoi				exp 1 armour 0 weapon_lvl 0
+unit		Byzantine Infantry			exp 1 armour 0 weapon_lvl 0
 unit		Byzantine Spearmen			exp 0 armour 0 weapon_lvl 0
 unit		SE Spear Militia			exp 1 armour 0 weapon_lvl 0
 
