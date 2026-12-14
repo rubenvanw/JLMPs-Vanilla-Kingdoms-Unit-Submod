@@ -226,7 +226,7 @@ monitor_event FactionTurnStart FactionType scotland
 and not I_LocalFaction scotland
 and I_SettlementOwner Edinburgh = scotland
 and I_SettlementUnderSiege Edinburgh
-    	create_unit Edinburgh, Highland Rabble, num 1, exp 0, arm 0, wep 0
+    	create_unit Edinburgh, Peasants, num 1, exp 0, arm 0, wep 0
     	create_unit Edinburgh, Highland Archers, num 1, exp 0, arm 0, wep 0
     	create_unit Edinburgh, Scots Pike Militia, num 1, exp 0, arm 0, wep 0
 end_monitor
@@ -352,7 +352,7 @@ and not I_LocalFaction england
 and I_SettlementOwner London = england
 and I_SettlementUnderSiege London
     	create_unit London, Peasants, num 1, exp 0, arm 0, wep 0
-    	create_unit London, Bill Militia, num 1, exp 0, arm 0, wep 0
+    	create_unit London, Billmen, num 1, exp 0, arm 0, wep 0
     	create_unit London, Archer Militia, num 1, exp 0, arm 0, wep 0
 end_monitor
 
